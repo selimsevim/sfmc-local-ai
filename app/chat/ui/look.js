@@ -5,7 +5,7 @@ const SHAPE = {
   lock: "M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2ZM8 11V7a4 4 0 0 1 8 0v4", eye: "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6", tool: "M4 20l4.5-1L20 7.5 16.5 4 5 15.500ZM14 6.500l3.500 3.500",
   send: "M12 19V5M6 11l6-6 6 6", plus: "M12 5v14M5 12h14", chart: "M5 20V11M12 20V4M19 20v-6", good: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M8 12.300l2.700 2.700L16 9.500", bad: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9 9l6 6M15 9l-6 6", part: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M8 12h8",
   gear: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100", sides: "M4 5h6v14H4ZM14 5h6v14h-6Z", info: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v5M12 7.500v.1", mail: "M4 6h16v12H4ZM4 7l8 6 8-6",
-  paused: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M10 9v6M14 9v6", clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2", idea: "M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0v0H8.500Z",
+  bin: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5", paused: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M10 9v6M14 9v6", clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2", idea: "M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0v0H8.500Z",
 };
 function icon(name) { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "icon"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", SHAPE[name]); s.append(p); return s; }
 const logo = () => { const i = document.createElement("img"); i.src = "/logo.svg"; i.alt = ""; i.className = "logo"; return i; };

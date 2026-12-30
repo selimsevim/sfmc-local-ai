@@ -1,6 +1,6 @@
 // The private history: one file per conversation in the local data folder, outside the repository, readable only by this user.
 // Rows, single records and a person's status are never written. The answer to such a question is kept as "12 rows, 5 columns".
-import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Call } from "../core/catalogue.ts";
 import type { FolderChoice } from "../core/folders.ts";
@@ -25,15 +25,21 @@ export interface Turn {
 }
 export interface Conversation { id: string; title: string; created: string; updated: string; turns: Turn[] }
 
+/** Deletes everything in the folder, also files that could not be read. */
+const wipe = (dir: string) => { for (const f of readdirSync(dir)) if (/\.json(?:\.part)?$/.test(f)) rmSync(join(dir, f), { force: true }); };
+
 export class Store {
-  dir: string; all = new Map<string, Conversation>();
+  dir: string; all = new Map<string, Conversation>(); /** something still running must not bring them back */ #gone = new Set<string>();
   constructor(home: string) {
     /* the folder had another name in early versions, and stays where it is */ const early = join(home, "testing"); this.dir = existsSync(early) ? early : join(home, "conversations"); mkdirSync(this.dir, { recursive: true, mode: 0o700 }); chmodSync(this.dir, 0o700);
     for (const f of readdirSync(this.dir)) if (f.endsWith(".json")) try { const c = JSON.parse(readFileSync(join(this.dir, f), "utf8")); if (c.id && Array.isArray(c.turns)) this.all.set(c.id, c); } catch { /* a damaged file is left alone, not overwritten */ }
   }
   /** Written next to the old file and then swapped, so a crash never leaves half a file. */
-  save(c: Conversation) { this.all.set(c.id, c); const p = join(this.dir, `${c.id}.json`); writeFileSync(`${p}.part`, JSON.stringify(c, null, 1), { mode: 0o600 }); renameSync(`${p}.part`, p); }
+  save(c: Conversation) { if (this.#gone.has(c.id)) return; this.all.set(c.id, c); const p = join(this.dir, `${c.id}.json`); writeFileSync(`${p}.part`, JSON.stringify(c, null, 1), { mode: 0o600 }); renameSync(`${p}.part`, p); }
   find(id: string) { for (const c of this.all.values()) { const turn = c.turns.find((t) => t.id === id); if (turn) return { conversation: c, turn }; } return undefined; }
+  /** For good: the file is deleted, with the ratings and notes in it. */
+  remove(id: string): Conversation | undefined { const c = this.all.get(id); if (!c) return undefined; rmSync(join(this.dir, `${c.id}.json`), { force: true }); this.#gone.add(id); this.all.delete(id); return c; }
+  clear(): Conversation[] { const l = [...this.all.values()]; for (const c of l) this.remove(c.id); wipe(this.dir); return l; }
   list() { return [...this.all.values()].sort((a, b) => b.updated.localeCompare(a.updated)); }
   /** Conversations that hold every one of the words, newest first, each with the place where they were found. Rows were never saved, so they cannot be found either. */
   search(text: string): { id: string; title: string; updated: string; found?: string; turn?: string }[] {
@@ -73,6 +79,9 @@ export class Comparisons {
     for (const f of readdirSync(this.dir)) if (f.endsWith(".json")) try { const c = JSON.parse(readFileSync(join(this.dir, f), "utf8")); if (c.id && Array.isArray(c.answers)) this.all.set(c.id, c); } catch { /* a damaged file is left alone, not overwritten */ }
   }
   save(c: Comparison) { this.all.set(c.id, c); const p = join(this.dir, `${c.id}.json`); writeFileSync(`${p}.part`, JSON.stringify(c, null, 1), { mode: 0o600 }); renameSync(`${p}.part`, p); }
+  /** The ones that were started from an answer of this conversation. */
+  removeOf(conversation: string) { for (const c of [...this.all.values()]) if (c.conversation === conversation) { rmSync(join(this.dir, `${c.id}.json`), { force: true }); this.all.delete(c.id); } }
+  clear() { this.all.clear(); wipe(this.dir); }
   list() { return [...this.all.values()].sort((a, b) => b.at.localeCompare(a.at)); }
   verdict(id: string, v: Record<string, unknown>, models: string[]): Comparison | undefined {
     const c = this.all.get(id); if (!c) return undefined; const now: NonNullable<Comparison["verdict"]> = c.verdict ?? { updated: "" };

@@ -69,14 +69,22 @@ const TEST_YES = !__RELEASE__ && process.env.SFMC_LOCAL_AI_DIALOG === "yes";
 const sure = async (message: string, detail: string, yes: string) => TEST_YES || (await dialog.showMessageBox(win!, { type: "warning", message, detail, buttons: ["Cancel", yes], defaultId: 0, cancelId: 0 })).response === 1;
 const MORE: Record<Mode, string> = { metadata: "", read: "Rows, row counts and single people can then be read and shown. They are not saved, and they do not leave this computer.", builder: "Rows can be read, and data extensions, SQL queries, folders and automations can be created and deleted in this account. Creating needs one approval and deleting needs two, every time." };
 const RANK: Record<Mode, number> = { metadata: 0, read: 1, builder: 2 };
+/** Deletes a connection after a question by the operating system. An open one is closed first. */
+async function forget(id: string): Promise<boolean> {
+  const c = connections.get(id), bin = process.platform === "win32" ? "Recycle Bin" : "Trash"; if (!(await sure(`Delete “${c.name}”?`, `Its sign-in is deleted. Its account list, conversations and feedback go to the ${bin}. Nothing changes in Salesforce.`, "Delete"))) return false;
+  connections.get(id); if (running?.id === id) await manage(); const folder = connections.remove(id);
+  try { if (TEST_YES) rmSync(folder, { recursive: true, force: true }); else await shell.trashItem(folder); } catch { throw new Wrong(`The connection is deleted, but its folder could not be moved to the ${bin}. You can delete it yourself: ${folder}`); }
+  if (win && !win.isDestroyed() && win.webContents.getURL().startsWith(PAGE)) void show("connections.html"); return true;
+}
 const actions: Record<string, (x: any) => unknown> = {
   list: () => ({ connections: connections.shown(), open: running?.url ? running.id : null, version: app.getVersion() }), look: (x) => { look(x === "dark"); }, open: (id) => { void open(connections.get(id).id).catch(() => {}); }, manage,
+  /* the chat can only name the connection that is open */ leave: () => running && forget(running.id).catch((e) => { dialog.showErrorBox("Not everything was deleted", e instanceof Wrong ? e.message : "Something went wrong."); }),
   link: async (x) => { if (typeof x === "string" && Object.hasOwn(LINKS, x)) await shell.openExternal(LINKS[x]); }, reveal: (x) => { if (running && /^(?:all|\d{4}-\d\d-\d\d)$/.test(String(x))) shell.showItemInFolder(join(connections.home(running.id), "feedback", `feedback-${x}.json`)); },
 };
 const manager: Record<string, (x: any) => unknown> = {
   add: (x) => { const c = connections.add(x ?? {}); return connections.shown().find((s) => s.id === c.id); }, rename: (x) => connections.rename(connections.get(x?.id).id, x?.name), copy: (x) => { const c = connections.shown().find((s) => s.id === x); if (c) clipboard.writeText(c.redirect); },
   mode: async (x) => { const c = connections.get(x?.id), m = asMode(x?.mode); if (RANK[m] > RANK[c.mode] && !(await sure(`Change “${c.name}” to ${MODE_NAME[m]}?`, MORE[m], `Change to ${MODE_NAME[m]}`))) return false; connections.setMode(c.id, m); return true; },
-  remove: async (x) => { const c = connections.get(x); if (!(await sure(`Remove “${c.name}”?`, `Its sign-in is deleted. Its account list, conversations and feedback go to the ${process.platform === "win32" ? "Recycle Bin" : "Trash"}. Nothing changes in Salesforce.`, "Remove"))) return false; await shell.trashItem(connections.remove(c.id)); return true; },
+  remove: (x) => forget(connections.get(x).id),
 };
 ipcMain.handle("app", async (e, what: unknown, x: unknown) => {
   const from = e.senderFrame?.url ?? "", own = from.startsWith(PAGE), chat = !!running?.url && from.startsWith(`${running.url}/`); if (e.sender !== win?.webContents || e.senderFrame !== win.webContents.mainFrame || !(own || chat)) return { error: "refused" };
