@@ -1,0 +1,30 @@
+{
+  "name": "sfmc-local-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local AI assistant for Salesforce Marketing Cloud Engagement",
+  "license": "Apache-2.0",
+  "author": "Selim Sevim",
+  "homepage": "https://github.com/selimsevim/sfmc-local-ai",
+  "repository": "github:selimsevim/sfmc-local-ai",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "start": "node app/chat/start.ts",
+    "demo": "node app/chat/demo.ts",
+    "feedback": "node app/chat/export.ts",
+    "test:chat": "node --test app/chat/chat.test.ts app/chat/reads.test.ts app/chat/steps.test.ts app/chat/compare.test.ts",
+    "test:live": "node --test live/live.test.ts",
+    "benchmark:build": "node model/build-functions.ts && node fixtures/build-test-environment.ts && node evaluation/build.ts",
+    "benchmark:verify": "shasum -a 256 -c benchmarks/v1.0/SHA256SUMS",
+    "leakage": "node evaluation/leakage.ts",
+    "baseline:rules": "node evaluation/run-rules.ts",
+    "test": "node --test app/core/checks.test.ts app/core/filters.test.ts app/core/writes.test.ts evaluation/core.test.ts",
+    "models": "node app/get-models.ts"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1"
+  }
+}

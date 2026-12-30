@@ -1,0 +1,51 @@
+// Puts the app together: node desktop/build.ts [--test] [--dir]
+//   --test  a build for the automatic tests: it may be pointed at the made-up account. Never give this one to anybody.
+//   --dir   only the app, without the .dmg
+// Only the files named here get in. Nothing is taken from the local data folder, and the result is searched for names and paths of this computer.
+import { createHash } from "node:crypto";
+import { chmodSync, constants, cpSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { homedir, userInfo } from "node:os";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { build as pack } from "electron-builder";
+import { build } from "esbuild";
+import { FEEDBACK_MAIL, LINKS } from "../app/chat/links.ts";
+const HERE = fileURLToPath(new URL("./", import.meta.url)), ROOT = join(HERE, ".."), test = process.argv.includes("--test"), STAGE = join(HERE, test ? "stage-dev" : "stage"), own = JSON.parse(readFileSync(join(HERE, "package.json"), "utf8"));
+const need = (p: string, how: string) => { if (!existsSync(p)) throw new Error(`Missing: ${relative(ROOT, p)}. ${how}`); return p; }, put = (from: string, to: string) => { mkdirSync(join(STAGE, to, ".."), { recursive: true }); cpSync(from, join(STAGE, to), { dereference: true, mode: constants.COPYFILE_FICLONE }); chmodSync(join(STAGE, to), statSync(from).mode | 0o200); /* the frozen models are write-protected, and signing needs its copy */ };
+const files = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(d, e.name)) : [join(d, e.name)]));
+
+rmSync(STAGE, { recursive: true, force: true }); mkdirSync(STAGE, { recursive: true });
+// ---- code
+const common = { bundle: true, platform: "node" as const, target: "node24", minifySyntax: true, legalComments: "none" as const, define: { __RELEASE__: String(!test), __VERSION__: JSON.stringify(own.version), "import.meta.main": "false" }, metafile: true, logLevel: "warning" as const };
+const banner = { js: `import { createRequire as __r } from "node:module"; const require = __r(import.meta.url);` };
+const [main, backend] = await Promise.all([build({ ...common, entryPoints: [join(HERE, "src/main.ts")], outfile: join(STAGE, "main.mjs"), format: "esm", external: ["electron"] }), build({ ...common, entryPoints: [join(HERE, "src/backend.ts")], outfile: join(STAGE, "app/chat/backend.mjs"), format: "esm", banner, nodePaths: [join(ROOT, "node_modules"), join(ROOT, "live/node_modules")] }), build({ ...common, entryPoints: [join(HERE, "src/preload.cts")], outfile: join(STAGE, "preload.cjs"), format: "cjs", external: ["electron"] })]);
+if (!test) for (const f of ["main.mjs", "app/chat/backend.mjs"]) for (const w of ["SFMC_LOCAL_AI_TEST_SERVER", "SFMC_LOCAL_AI_DATA", "SFMC_LOCAL_AI_OLD", "SFMC_LOCAL_AI_DIALOG", "SFMC_LOCAL_AI_HIDDEN"]) if (new RegExp(`process\\.env\\.${w}|process\\.env\\["${w}"\\]`).test(readFileSync(join(STAGE, f), "utf8"))) throw new Error(`${f} still has the test setting ${w}`);
+for (const f of ["index.html", "app.js", "style.css", "theme.css", "look.js", "logo.svg", "inter-tight.woff2", "inter-tight-ext.woff2"]) put(join(ROOT, "app/chat/ui", f), `app/chat/ui/${f}`); for (const f of ["connections.html", "connections.js", "connections.css"]) put(join(HERE, "ui", f), `ui/${f}`); for (const f of ["functions.json", "functions-v2.json", "functions-v3.json"]) put(join(ROOT, "model", f), `model/${f}`);
+if (!test && /use-mock-keychain/.test(readFileSync(join(STAGE, "main.mjs"), "utf8"))) throw new Error("the stand-in for the Keychain is in the real app");
+// ---- the models the user can choose from, and the runner
+const models = JSON.parse(readFileSync(join(ROOT, "app/chat/models.json"), "utf8")), runner = join(ROOT, "runs/deploy/runner", `${process.platform}-${process.arch}`), exe = process.platform === "win32" ? "llama-server.exe" : "llama-server", inside: Record<string, object> = {};
+await Promise.all((models.offered as string[]).map(async (id) => { const m = models.models[id], from = need(join(ROOT, m.file), "The model file is not in Git."), hash = createHash("sha256"), file = `models/${m.file.split("/").at(-1)}`; for await (const x of createReadStream(from)) hash.update(x); if (hash.digest("hex") !== m.sha256) throw new Error(`The model file of ${id} is not the tested one.`); put(from, file); inside[id] = { ...m, file }; }));
+put(need(join(runner, exe), "Run desktop/build-runner.sh first."), `runner/${exe}`); writeFileSync(join(STAGE, "app/chat/models.json"), JSON.stringify({ active: models.active, offered: models.offered, fallback: models.active, server: `runner/${exe}`, models: Object.fromEntries((models.offered as string[]).map((id) => [id, inside[id]])) }, null, 1));
+// ---- licences of everything that is inside
+put(join(ROOT, "LICENSE"), "licenses/SFMC-Local-AI.txt"); put(join(runner, "LICENSE"), "licenses/llama.cpp.txt"); put(join(ROOT, "app/chat/ui/inter-tight-LICENSE.txt"), "licenses/Inter-Tight-font.txt");
+const packages = new Set([main, backend].flatMap((r) => Object.keys(r.metafile!.inputs)).flatMap((p) => { const m = /^(.*node_modules\/((?:@[^/]+\/)?[^/]+))\//.exec(p); return m ? [m[1]] : []; })); for (const p of packages) { const d = join(process.cwd(), p), l = readdirSync(d).find((f) => /^licen[cs]e/i.test(f)); if (l) put(join(d, l), `licenses/${p.split("node_modules/").at(-1)!.replace("/", "-")}.txt`); }
+writeFileSync(join(STAGE, "licenses/Model.txt"), "The models in this app are fine-tuned versions of Qwen3.5 0.8B by the Qwen team (Alibaba Cloud), used under the Apache License 2.0. The text of that licence is in SFMC-Local-AI.txt.\n");
+writeFileSync(join(STAGE, "package.json"), JSON.stringify({ name: "sfmc-local-ai", productName: own.productName + (test ? " Dev" : ""), version: own.version, description: own.description, author: "Selim Sevim, Redpill Linpro CX", license: own.license, type: "module", main: "main.mjs" }, null, 1));
+// ---- nothing private
+const ALLOWED = /^(?:main\.mjs|preload\.cjs|package\.json|app\/chat\/(?:backend\.mjs|models\.json|ui\/(?:index\.html|app\.js|style\.css|theme\.css|look\.js|logo\.svg|inter-tight(?:-ext)?\.woff2))|ui\/connections\.(?:html|js|css)|model\/functions(?:-v[23])?\.json|models\/[\w.-]+\.gguf|runner\/llama-server(?:\.exe)?|licenses\/[\w.@-]+\.txt)$/, all = files(STAGE).map((f) => relative(STAGE, f).replaceAll("\\", "/")), odd = all.filter((f) => !ALLOWED.test(f)); if (odd.length) throw new Error(`Not expected in the app: ${odd.join(", ")}`);
+const home = join(homedir(), ".sfmc-local-ai"), secret = [homedir(), ROOT, userInfo().username], read = (f: string) => { try { return JSON.parse(readFileSync(join(home, f), "utf8")); } catch { return undefined; } }, c = read("config.json"); if (c) secret.push(c.tenant_id, c.client_id); const sign = read("signin.json"); for (const v of Object.values(sign?.tokens ?? {})) if (typeof v === "string" && v.length > 12) secret.push(v);
+const cat = read("catalogue.json"); for (const a of cat?.assets ?? []) for (const v of [a.key, a.id]) if (typeof v === "string" && v.length >= 12) secret.push(v); // only counted, never printed
+// The address for feedback and the project pages are meant to be in the app, and they hold the name of its author.
+const meant = [FEEDBACK_MAIL, LINKS.github, LINKS.huggingface]; for (const f of all) { const raw = readFileSync(join(STAGE, f)), b = /\.(?:mjs|cjs|js|json|html)$/.test(f) ? meant.reduce((t, x) => t.replaceAll(x, ""), raw.toString("latin1")) : raw, n = secret.filter((s) => s.length > 3 && b.includes(s)).length; if (n) throw new Error(`${f} holds ${n} private texts of this computer`); }
+console.log(`${all.length} files, ${Math.round(all.reduce((n, f) => n + statSync(join(STAGE, f)).size, 0) / 1e6)} MB, ${secret.length} private texts searched for: none found`);
+
+// ---- the app and the installer. With a certificate in the environment it is signed and notarized, without one it is only sealed for this computer.
+const signed = !test && !!(process.env.CSC_LINK || process.env.CSC_NAME), notarize = signed && !!((process.env.APPLE_API_KEY && process.env.APPLE_API_ISSUER) || (process.env.APPLE_ID && process.env.APPLE_APP_SPECIFIC_PASSWORD && process.env.APPLE_TEAM_ID));
+const out = await pack({ projectDir: HERE, publish: "never", ...(process.argv.includes("--dir") ? { dir: true } : {}), config: {
+  appId: test ? "local.sfmc-ai.dev" : "local.sfmc-ai.app", productName: own.productName + (test ? " Dev" : ""), electronVersion: own.devDependencies.electron, npmRebuild: false, asar: false, publish: null, directories: { app: STAGE, output: join(HERE, test ? "out-dev" : "out"), buildResources: join(HERE, "build") }, files: ["**/*"], electronLanguages: ["en"],
+  electronFuses: { runAsNode: false, /* there are no cookies, and it would ask for the Keychain at every start */ enableCookieEncryption: false, enableNodeOptionsEnvironmentVariable: false, enableNodeCliInspectArguments: false, onlyLoadAppFromAsar: false, grantFileProtocolExtraPrivileges: false },
+  mac: { target: process.argv.includes("--dir") ? "dir" : "dmg", category: "public.app-category.business", minimumSystemVersion: "13.3", icon: "icon.icns", identity: signed ? undefined : "-", hardenedRuntime: signed, gatekeeperAssess: false, entitlements: join(HERE, "build/entitlements.plist"), entitlementsInherit: join(HERE, "build/entitlements.plist"), notarize, extendInfo: { NSAllowsLocalNetworking: true } },
+  dmg: { title: `${own.productName} ${own.version}`, contents: [{ x: 150, y: 190 }, { x: 390, y: 190, type: "link", path: "/Applications" }], window: { width: 540, height: 400 }, sign: signed },
+  win: { target: "nsis", icon: "icon.png" }, nsis: { oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true, deleteAppDataOnUninstall: false }, // for the Windows version later
+  artifactName: `SFMC-Local-AI-\${version}-\${arch}.\${ext}` } });
+console.log(`${signed ? (notarize ? "Signed and notarized" : "Signed, not notarized") : "Not signed with a certificate"}. ${out.map((x) => relative(ROOT, x)).join(", ") || relative(ROOT, join(HERE, test ? "out-dev" : "out"))}`);

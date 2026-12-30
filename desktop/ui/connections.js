@@ -1,0 +1,30 @@
+"use strict";
+// The list of connections. Everything is put on the page as text, never as HTML. More rights are confirmed in a window of the operating system.
+const page = document.getElementById("page"), app = window.desktop, asked = new URLSearchParams(location.search);
+function el(tag, props = {}, ...kids) { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) { if (v === undefined || v === null || v === false) continue; if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (k === "class") e.className = v; else if (k === "value") e.value = v; else e.setAttribute(k, v === true ? "" : v); } e.append(...kids.flat().filter((x) => x !== null && x !== undefined && x !== false)); return e; }
+const button = (text, onclick, props = {}) => el("button", { type: "button", onclick, ...props }, text);
+const MODE = { metadata: "Metadata only", read: "Read-only", builder: "Builder" }, PROBLEM = { stopped: "The app's engine stopped unexpectedly, so the account was closed. Open it again to go on. Nothing is waiting for approval any more.", start: "The account could not be opened. Please try again. If it happens again, restart the app." };
+const wrong = el("p", { class: "error", role: "alert" }), run = (f) => async () => { wrong.textContent = ""; try { await f(); } catch (e) { wrong.textContent = e.message; wrong.scrollIntoView({ block: "nearest" }); } };
+let adding = false; document.getElementById("theme").append(themeButton());
+const chip = (m) => el("span", { class: `mode ${m}` }, icon({ metadata: "lock", read: "eye", builder: "tool" }[m]), MODE[m]);
+async function draw() {
+  const { connections, version } = await app.list();
+  page.replaceChildren(el("h1", {}, connections.length ? "Connections" : "Connect Marketing Cloud"), el("p", {}, connections.length ? "Each connection is one business unit, with its own sign-in, conversations and feedback." : "SFMC Local AI answers questions about your Marketing Cloud account. The model runs on this computer, and nothing is sent to an AI service."),
+    asked.has("problem") ? el("p", { class: "problem", role: "alert" }, PROBLEM[asked.get("problem")] ?? "Something went wrong.") : "", connections.length ? el("ul", { class: "list" }, connections.map(row)) : "", wrong, adding || !connections.length ? form(connections.length) : el("p", {}, button("Add a connection", () => { adding = true; void draw(); })),
+    connections.length ? el("h2", {}, "What each mode allows") : "", connections.length ? modes() : "", el("p", { class: "small" }, `Version ${version}`));
+}
+const modes = () => el("dl", { class: "modes" }, [["metadata", "Names, fields, SQL, automations, journeys and settings. No rows, no row counts and no people. Every new connection starts here."], ["read", "The same, and rows, row counts and single people."], ["builder", "The same, and creating or deleting after your approval."]].flatMap(([k, x]) => [el("dt", {}, chip(k)), el("dd", {}, x)]));
+function row(c) {
+  const mode = el("select", { "aria-label": `Mode of ${c.name}`, onchange: run(async () => { try { await app.mode({ id: c.id, mode: mode.value }); } finally { await draw(); } }) }, Object.entries(MODE).map(([k, x]) => el("option", { value: k }, x))); mode.value = c.mode;
+  const more = el("div", { class: "more" }, el("label", {}, "Mode", mode), button("Rename", () => rename(), { class: "link" }), button("Copy redirect address", async (e) => { await run(() => app.copy(c.id))(); e.target.textContent = "Copied"; }, { class: "link" }), button("Remove", run(async () => { await app.remove(c.id); await draw(); }), { class: "link" }));
+  const rename = () => { const name = el("input", { value: c.name, maxlength: 60, "aria-label": "New name" }), save = run(async () => { await app.rename({ id: c.id, name: name.value }); await draw(); }); name.onkeydown = (e) => { if (e.key === "Enter") void save(); if (e.key === "Escape") void draw(); }; more.replaceChildren(name, button("Save", save), button("Cancel", () => void draw())); name.focus(); name.select(); };
+  return el("li", {}, el("div", {}, el("strong", {}, c.name), el("div", { class: "about" }, chip(c.mode), el("span", {}, c.unit ? `Business unit ${c.unit}` : "Business unit: set at the first sign-in"), el("span", {}, `Region ${c.region}`))), button("Open", run(() => app.open(c.id)), { class: "primary" }), more);
+}
+function form(cancel) {
+  const name = el("input", { maxlength: 60, placeholder: "For example: Demo account, Nordic", required: true }), address = el("input", { type: "text", placeholder: "https://mai-mce-mcp-….sfdcfc.net/t/…/c/…/api/mcp", spellcheck: "false", autocomplete: "off", required: true }), mid = el("input", { inputmode: "numeric", maxlength: 15, placeholder: "Optional" }), ok = el("input", { type: "checkbox" });
+  const f = el("form", { class: "add", onsubmit: (e) => { e.preventDefault(); void run(async () => { const c = await app.add({ name: name.value, address: address.value, mid: mid.value, authorized: ok.checked }); await app.open(c.id); })(); } }, el("h2", {}, "Add a connection"),
+    el("label", { class: "field" }, "Name", name), el("label", { class: "field" }, "MCP address", address, el("span", { class: "hint" }, "From the installed package in Marketing Cloud. The redirect address, which ends in /oauth/callback, works too. Only Salesforce's own servers are accepted.")),
+    el("label", { class: "field" }, "Business unit ID (MID)", mid, el("span", { class: "hint" }, "A sign-in to any other business unit is then refused. Leave it empty to use the one of the first sign-in.")), el("label", { class: "tick" }, ok, "I am allowed to connect this account."), el("p", { class: "hint" }, "It starts as Metadata only: rows and people are not read. You can change that later."),
+    el("div", { class: "end" }, el("button", { class: "primary", type: "submit" }, "Add and open"), cancel ? button("Cancel", () => { adding = false; wrong.textContent = ""; void draw(); }) : null)); return f;
+}
+if (asked.has("opening")) page.replaceChildren(el("p", { class: "opening wait" }, `Opening ${asked.get("opening")}`)); else void draw();

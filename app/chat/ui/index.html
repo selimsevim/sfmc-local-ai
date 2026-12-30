@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFMC Local AI</title><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/logo.svg"><script src="/look.js"></script>
+</head>
+<body>
+<aside>
+  <h1><img class="logo" src="/logo.svg" alt=""><span><b>SFMC</b> Local AI</span></h1>
+  <button id="new" class="primary">New conversation</button>
+  <h2>Conversations</h2>
+  <input id="find" type="search" placeholder="Search conversations" aria-label="Search conversations" autocomplete="off" maxlength="200">
+  <nav id="conversations" aria-label="Conversations"></nav>
+  <button id="to-dashboard" class="nav">Feedback</button>
+  <button id="to-compare" class="nav">Compare models</button>
+  <button id="to-settings" class="nav">Settings</button>
+  <button id="to-about" class="nav">About</button>
+  <section id="status" aria-live="polite"></section>
+</aside>
+<div id="main">
+  <header><section id="account" aria-label="Open account"></section><span id="theme"></span></header>
+  <main id="chat">
+    <div id="turns" aria-live="polite"></div>
+    <form id="ask"><textarea id="text" rows="1" maxlength="30000" placeholder="Ask about your Marketing Cloud account" aria-label="Your question"></textarea><button class="primary" id="send" aria-label="Ask" title="Ask"></button></form>
+    <p class="fine" id="fine"></p>
+  </main>
+  <main id="dashboard" class="sheet" hidden></main>
+  <main id="compare" class="sheet" hidden></main>
+  <main id="settings" class="sheet" hidden></main>
+  <main id="about" class="sheet" hidden></main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

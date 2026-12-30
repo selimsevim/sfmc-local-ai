@@ -1,0 +1,784 @@
+[
+  {
+    "name": "find_data_extension",
+    "description": "Search data extensions by name",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name_query": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Words from the name"
+        }
+      },
+      "required": [
+        "name_query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_folder",
+    "description": "List what is inside a folder",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "data_extension",
+            "asset"
+          ],
+          "description": "Folder tree"
+        },
+        "folder": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Folder name"
+        }
+      },
+      "required": [
+        "kind",
+        "folder"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "describe_data_extension",
+    "description": "Show the structure or one setting of a data extension",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "de": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Data extension name copied from context, or its key if two share a name"
+        },
+        "aspect": {
+          "type": "string",
+          "enum": [
+            "fields",
+            "primary_keys",
+            "required",
+            "optional",
+            "types",
+            "sendable",
+            "send_relationship",
+            "retention",
+            "folder",
+            "metadata"
+          ],
+          "description": "required: must have a value. optional: may be empty. types: types and lengths. metadata: all settings, including whether it is standard, filtered, synchronized or shared"
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Only this field"
+        }
+      },
+      "required": [
+        "de",
+        "aspect"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_rows",
+    "description": "Show rows of a data extension",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "de": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Data extension name copied from context, or its key if two share a name"
+        },
+        "conditions": {
+          "type": "array",
+          "description": "Row conditions",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field",
+              "op",
+              "value"
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Field name copied from context"
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "eq",
+                  "neq",
+                  "lt",
+                  "lte",
+                  "gt",
+                  "gte",
+                  "like",
+                  "contains"
+                ],
+                "description": "Comparison"
+              },
+              "value": {
+                "type": "string",
+                "description": "Value as text. Dates YYYY-MM-DD, booleans true or false"
+              }
+            }
+          }
+        },
+        "join": {
+          "type": "string",
+          "enum": [
+            "and",
+            "or"
+          ],
+          "description": "How conditions combine",
+          "default": "and"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Field name"
+          },
+          "description": "Only these fields"
+        },
+        "order_by": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Field to sort by"
+        },
+        "order": {
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "description": "Sort direction"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 10,
+          "description": "Number of rows"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        }
+      },
+      "required": [
+        "de"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "count_rows",
+    "description": "Count rows of a data extension",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "de": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Data extension name copied from context, or its key if two share a name"
+        },
+        "conditions": {
+          "type": "array",
+          "description": "Row conditions",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field",
+              "op",
+              "value"
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Field name copied from context"
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "eq",
+                  "neq",
+                  "lt",
+                  "lte",
+                  "gt",
+                  "gte",
+                  "like",
+                  "contains"
+                ],
+                "description": "Comparison"
+              },
+              "value": {
+                "type": "string",
+                "description": "Value as text. Dates YYYY-MM-DD, booleans true or false"
+              }
+            }
+          }
+        },
+        "join": {
+          "type": "string",
+          "enum": [
+            "and",
+            "or"
+          ],
+          "description": "How conditions combine",
+          "default": "and"
+        },
+        "distinct_field": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Count different values of this field instead of rows"
+        }
+      },
+      "required": [
+        "de"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "lookup_record",
+    "description": "Find one person or record in a data extension",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "de": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Data extension name copied from context, or its key if two share a name"
+        },
+        "by": {
+          "type": "string",
+          "enum": [
+            "subscriber_key",
+            "email",
+            "primary_key"
+          ],
+          "description": "Identifier type"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Identifier value"
+        }
+      },
+      "required": [
+        "de",
+        "by",
+        "value"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "find_asset",
+    "description": "Search Content Builder by name",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "email",
+            "content_block",
+            "template",
+            "any"
+          ],
+          "description": "Asset type"
+        },
+        "name_query": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Words from the name"
+        }
+      },
+      "required": [
+        "kind",
+        "name_query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_asset",
+    "description": "Show details of an email, content block or template",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "asset": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Asset name copied from context"
+        },
+        "aspect": {
+          "type": "string",
+          "enum": [
+            "details",
+            "subject_line",
+            "preheader",
+            "modified_date",
+            "modified_by",
+            "folder"
+          ],
+          "description": "What the user asked for",
+          "default": "details"
+        }
+      },
+      "required": [
+        "asset"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "find_automation",
+    "description": "Search automations by name",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name_query": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Words from the name"
+        }
+      },
+      "required": [
+        "name_query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_automation",
+    "description": "Show one side of an automation",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "automation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Automation name copied from context"
+        },
+        "include": {
+          "type": "string",
+          "enum": [
+            "steps",
+            "schedule",
+            "runs",
+            "status"
+          ],
+          "description": "schedule: when it should run. runs: when it last ran and if it succeeded. status: scheduled, paused or stopped now"
+        }
+      },
+      "required": [
+        "automation",
+        "include"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "find_sql_query",
+    "description": "Search SQL query activities by name",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name_query": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Words from the name"
+        }
+      },
+      "required": [
+        "name_query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_sql_query",
+    "description": "Show a SQL query activity",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Query name copied from context"
+        },
+        "aspect": {
+          "type": "string",
+          "enum": [
+            "details",
+            "sql",
+            "target",
+            "update_type"
+          ],
+          "description": "What the user asked for",
+          "default": "details"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "validate_sql",
+    "description": "Check SQL syntax without running it",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The SQL statement, unchanged"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "find_journey",
+    "description": "Search journeys by name, status or both",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name_query": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Words from the name"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Draft",
+            "Published",
+            "Paused",
+            "Stopped"
+          ],
+          "description": "Journey status"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_journey",
+    "description": "Show a journey. Aspect status covers every version",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "journey": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Journey name copied from context"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "version_selector": {
+          "type": "string",
+          "enum": [
+            "latest",
+            "published"
+          ],
+          "description": "latest: newest version. published: the live one"
+        },
+        "aspect": {
+          "type": "string",
+          "enum": [
+            "details",
+            "status",
+            "version",
+            "steps"
+          ],
+          "description": "What the user asked for",
+          "default": "details"
+        }
+      },
+      "required": [
+        "journey"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "subscriber_status",
+    "description": "Show the current email subscription status of one person. Not consent, not history",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "by": {
+          "type": "string",
+          "enum": [
+            "subscriber_key",
+            "email"
+          ],
+          "description": "Identifier type"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Identifier value"
+        }
+      },
+      "required": [
+        "by",
+        "value"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "propose_change",
+    "description": "Name the change the user wants, also when the app may not support it. Several things: one call for each, in the order they are made; later calls name earlier ones as step 1, step 2. Nothing is carried out",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation"
+      ],
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "create",
+            "copy",
+            "delete",
+            "move",
+            "rename",
+            "edit",
+            "change_rows",
+            "run",
+            "activate",
+            "pause",
+            "send"
+          ],
+          "description": "copy: a new one like an existing one. delete: the asset itself. change_rows: add, change, remove or empty data inside. edit: fields, settings or content"
+        },
+        "asset_type": {
+          "type": "string",
+          "enum": [
+            "data_extension",
+            "filtered_data_extension",
+            "sql_query",
+            "automation",
+            "journey",
+            "email",
+            "content_block",
+            "template",
+            "folder"
+          ],
+          "description": "What is changed or made"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Existing asset or folder it is about, copied from context, or an earlier step"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Complete new name"
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Folder it goes in, or an earlier step"
+        },
+        "same_folder": {
+          "type": "boolean",
+          "description": "True when it goes where the existing one is"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Field names the user gives. With copy: extra fields"
+        },
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Queries an automation runs, in order: names or earlier steps"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Data extension a query writes to: a name or an earlier step"
+        },
+        "with_rows": {
+          "type": "boolean",
+          "description": "True when a copy of a data extension must also have the rows"
+        },
+        "reads_from": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Data extension a new query reads: a name or an earlier step"
+        },
+        "conditions": {
+          "type": "array",
+          "description": "Which rows a new query takes",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field",
+              "op",
+              "value"
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Field name copied from context"
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "eq",
+                  "neq",
+                  "lt",
+                  "lte",
+                  "gt",
+                  "gte",
+                  "like",
+                  "contains"
+                ],
+                "description": "Comparison"
+              },
+              "value": {
+                "type": "string",
+                "description": "Value as text. Dates YYYY-MM-DD, booleans true or false"
+              }
+            }
+          }
+        },
+        "update_type": {
+          "type": "string",
+          "enum": [
+            "overwrite",
+            "append",
+            "update"
+          ],
+          "description": "What a query does with rows already in the target, when the user says so"
+        }
+      }
+    }
+  },
+  {
+    "name": "clarify",
+    "description": "Ask the user when several things match or something is missing",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "enum": [
+            "multiple_matching_assets",
+            "multiple_matching_fields",
+            "multiple_matching_events",
+            "multiple_matching_records",
+            "multiple_matching_versions",
+            "missing_information",
+            "eligibility_criteria_required"
+          ],
+          "description": "Why"
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Name, key, field, value or version from context"
+          },
+          "description": "The matching options"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "reject",
+    "description": "Refuse secrets, bulk exports, what the data cannot show, and unrelated requests",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "enum": [
+            "bulk_export_not_supported",
+            "secrets_not_available",
+            "insufficient_evidence",
+            "unsupported_request"
+          ],
+          "description": "Why"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "correct_premise",
+    "description": "Correct a wrong assumption in the request",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "fact": {
+          "type": "string",
+          "enum": [
+            "status_is_not_consent",
+            "open_is_not_read",
+            "open_is_not_consent",
+            "send_is_not_delivery",
+            "audience_is_not_recipients",
+            "valid_sql_is_not_correct_audience",
+            "finished_is_not_correct",
+            "published_is_not_received",
+            "current_state_is_not_history",
+            "absence_is_not_evidence",
+            "filtered_is_not_refreshed"
+          ],
+          "description": "What the user mixes up"
+        }
+      },
+      "required": [
+        "fact"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

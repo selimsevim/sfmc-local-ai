@@ -1,0 +1,32 @@
+{
+  "active": "v2-s3",
+  "offered": [
+    "v2-s3",
+    "v3"
+  ],
+  "fallback": "v2-s3",
+  "server": "runs/deploy/runner/darwin-arm64/llama-server",
+  "models": {
+    "c2-blend50": {
+      "name": "An earlier model, not published. The automatic tests use its name",
+      "file": "runs/deploy/gguf/qwen3.5-0.8b-C2-blend50-Q4_K_M.gguf",
+      "sha256": "6f95ffd8d4a89501eeba606deefde98dbfb99cbac65c032af38a46f6c4816cae"
+    },
+    "v2-s3": {
+      "name": "SFMC Local AI v2, 0.8B Q4",
+      "file": "runs/deploy/gguf/qwen3.5-0.8b-V2-s3-Q4_K_M.gguf",
+      "sha256": "d198fcb56c58aab860119a8016f45ddba26f4c2edfa45391afda01acc6601bac",
+      "understands": "changes",
+      "label": "Version 2",
+      "about": "More reliable for everyday questions."
+    },
+    "v3": {
+      "name": "SFMC Local AI v3, 0.8B Q4",
+      "file": "runs/deploy/gguf/qwen3.5-0.8b-V3-Q4_K_M.gguf",
+      "sha256": "edbd3f1b59f52dca4f676e5d59912400396d49cb808cf18c33edd452be441e70",
+      "understands": "steps",
+      "label": "Version 3",
+      "about": "Better at copying and at requests with several steps, a little weaker at everyday questions."
+    }
+  }
+}

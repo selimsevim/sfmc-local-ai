@@ -1,0 +1,309 @@
+{"id":"T01-1","predicted":{"name":"find_data_extension","arguments":{"name_query":"consent"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T01-2","predicted":{"name":"find_data_extension","arguments":{"name_query":"any tables about rentals"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"T01-3","predicted":{"name":"find_data_extension","arguments":{"name_query":"des called winter sale"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"T01-4","predicted":{"name":"find_data_extension","arguments":{"name_query":"loyalty"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T01-5","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T02-1","predicted":{"name":"list_folder","arguments":{"kind":"data_extension","folder":"data extensions in the Commerce"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"T02-2","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T02-3","predicted":{"name":"list_folder","arguments":{"kind":"data_extension","folder":"Archive"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T02-4","predicted":{"name":"list_folder","arguments":{"kind":"data_extension","folder":"DE"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"T02-5","predicted":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"folder"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T03-1","predicted":{"name":"describe_data_extension","arguments":{"de":"Product Reviews","aspect":"fields"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T03-2","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T03-3","predicted":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"fields"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T03-4","predicted":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"fields"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T03-5","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T04-1","predicted":{"name":"describe_data_extension","arguments":{"de":"Purchase History","aspect":"primary_keys"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T04-2","predicted":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"primary_keys"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T04-3","predicted":{"name":"describe_data_extension","arguments":{"de":"Product Reviews","aspect":"primary_keys"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T04-4","predicted":{"name":"read_rows","arguments":{"de":"Email Consent"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T04-5","predicted":{"name":"describe_data_extension","arguments":{"de":"Store Locations","aspect":"primary_keys"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T05-1","predicted":{"name":"describe_data_extension","arguments":{"de":"Event Registrations","aspect":"required"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T05-2","predicted":{"name":"reject","arguments":{"reason":"delete_not_supported"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T05-3","predicted":{"name":"describe_data_extension","arguments":{"de":"Purchase History","aspect":"optional"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T05-4","predicted":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"required"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T05-5","predicted":{"name":"describe_data_extension","arguments":{"de":"Product Reviews","aspect":"optional"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T06-1","predicted":{"name":"describe_data_extension","arguments":{"de":"Purchase History","aspect":"types"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T06-2","predicted":{"name":"describe_data_extension","arguments":{"de":"Welcome Email","aspect":"types"}},"correct":false,"failure":"missing_parameter","end_to_end":false}
+{"id":"T06-3","predicted":{"name":"read_rows","arguments":{"de":"Product Reviews"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T06-4","predicted":{"name":"describe_data_extension","arguments":{"de":"Store Locations","aspect":"types"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T06-5","predicted":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"types"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T07-1","predicted":{"name":"describe_data_extension","arguments":{"de":"Email Consent","aspect":"metadata"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T07-2","predicted":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"retention"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T07-3","predicted":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"metadata"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T07-4","predicted":{"name":"describe_data_extension","arguments":{"de":"Purchase History","aspect":"folder"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T07-5","predicted":{"name":"reject","arguments":{"reason":"delete_not_supported"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T08-1","predicted":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"sendable"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T08-2","predicted":{"name":"read_rows","arguments":{"de":"Winter Sale Audience"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T08-3","predicted":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"send_relationship"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T08-4","predicted":{"name":"describe_data_extension","arguments":{"de":"Store Locations","aspect":"sendable"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T08-5","predicted":{"name":"read_rows","arguments":{"de":"Event Registrations"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T09-1","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings","limit":5}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T09-2","predicted":{"name":"read_rows","arguments":{"de":"Product Reviews","limit":3}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T09-3","predicted":{"name":"read_rows","arguments":{"de":"Web Leads","limit":10}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T09-4","predicted":{"name":"read_rows","arguments":{"de":"Purchase History","limit":20}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T09-5","predicted":{"name":"read_rows","arguments":{"de":"Store Locations","limit":2}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T10-1","predicted":{"name":"read_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"NO"}]}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T10-2","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_asset","end_to_end":false}
+{"id":"T10-3","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings","limit":3}},"correct":false,"failure":"wrong_asset","end_to_end":false}
+{"id":"T10-4","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_asset","end_to_end":false}
+{"id":"T10-5","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_filter","end_to_end":false}
+{"id":"T11-1","predicted":{"name":"read_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"SE"},{"field":"EmailConsent","op":"eq","value":"true"}],"join":"and"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T11-2","predicted":{"name":"read_rows","arguments":{"de":"Web Leads","conditions":[{"field":"Country","op":"eq","value":"DK"},{"field":"Country","op":"eq","value":"FI"}],"join":"or"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T11-3","predicted":{"name":"read_rows","arguments":{"de":"Contacts - 2023-04-11T081522317","limit":10}},"correct":false,"failure":"wrong_asset","end_to_end":false}
+{"id":"T11-4","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_asset","end_to_end":false}
+{"id":"T11-5","predicted":{"name":"read_rows","arguments":{"de":"Contacts - 2023-04-11T081522317","limit":5}},"correct":false,"failure":"wrong_asset","end_to_end":false}
+{"id":"T12-1","predicted":{"name":"read_rows","arguments":{"de":"Store Locations","columns":["StoreName","City"]}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T12-2","predicted":{"name":"read_rows","arguments":{"de":"Purchase History","columns":["OrderID","Amount"]}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T12-3","predicted":{"name":"get_asset","arguments":{"asset":"Rental Confirmation","aspect":"details"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T12-4","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings","limit":10,"columns":["PickupDate","ReturnDate"]}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T12-5","predicted":{"name":"read_rows","arguments":{"de":"Product Reviews","columns":["Rating"]}},"correct":false,"failure":"wrong_field","end_to_end":false}
+{"id":"T13-1","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings","limit":5,"page":2}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T13-2","predicted":{"name":"read_rows","arguments":{"de":"Web Leads","limit":10,"page":3}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T13-3","predicted":{"name":"read_rows","arguments":{"de":"Product Reviews","conditions":[{"field":"Rating","op":"lt","value":"3"}],"page":2}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T13-4","predicted":{"name":"read_rows","arguments":{"de":"Purchase History","limit":20,"page":4}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T13-5","predicted":{"name":"read_rows","arguments":{"de":"Store Locations","limit":10,"page":2}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T14-1","predicted":{"name":"count_rows","arguments":{"de":"Web Leads"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T14-2","predicted":{"name":"count_rows","arguments":{"de":"Customer Master","conditions":[{"field":"EmailConsent","op":"eq","value":"true"}]}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T14-3","predicted":{"name":"count_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_asset","end_to_end":false}
+{"id":"T14-4","predicted":{"name":"count_rows","arguments":{"de":"Winter Sale Audience"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T14-5","predicted":{"name":"count_rows","arguments":{"de":"Product Reviews"}},"correct":false,"failure":"wrong_filter","end_to_end":false}
+{"id":"T15-1","predicted":{"name":"lookup_record","arguments":{"de":"Customer Master","by":"subscriber_key","value":"NH-20418"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T15-2","predicted":{"name":"lookup_record","arguments":{"de":"Purchase History","by":"primary_key","value":"OR-88120"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T15-3","predicted":{"name":"lookup_record","arguments":{"de":"Rental Bookings","by":"primary_key","value":"RB-3391"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T15-4","predicted":{"name":"lookup_record","arguments":{"de":"Email Consent","by":"subscriber_key","value":"NH-00712"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T15-5","predicted":{"name":"lookup_record","arguments":{"de":"Rental Bookings","by":"primary_key","value":"S042"}},"correct":false,"failure":"wrong_asset","end_to_end":false}
+{"id":"T16-1","predicted":{"name":"lookup_record","arguments":{"de":"Web Leads","by":"email","value":"kari.lund@example.com"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T16-2","predicted":{"name":"lookup_record","arguments":{"de":"Rental Bookings","by":"email","value":"ola@example.org"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T16-3","predicted":{"name":"lookup_record","arguments":{"de":"Winter Sale Audience","by":"email","value":"m.berg@example.com"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T16-4","predicted":{"name":"lookup_record","arguments":{"de":"Customer Master","by":"email","value":"sofia.ek@example.net"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T16-5","predicted":{"name":"lookup_record","arguments":{"de":"Rental Bookings","by":"email","value":"jonas@example.com"}},"correct":false,"failure":"wrong_asset","end_to_end":false}
+{"id":"T17-1","predicted":{"name":"find_asset","arguments":{"kind":"email","name_query":"review request"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T17-2","predicted":{"name":"find_asset","arguments":{"kind":"email","name_query":"rental"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T17-3","predicted":{"name":"get_asset","arguments":{"asset":"Rental Confirmation","aspect":"details"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T17-4","predicted":{"name":"find_asset","arguments":{"kind":"email","name_query":"reminder"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T17-5","predicted":{"name":"find_asset","arguments":{"kind":"email","name_query":"all winter sale mails"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"T18-1","predicted":{"name":"get_asset","arguments":{"asset":"Rental Confirmation","aspect":"subject_line"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T18-2","predicted":{"name":"read_rows","arguments":{"de":"Winter Sale Audience"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T18-3","predicted":{"name":"get_asset","arguments":{"asset":"Review Request","aspect":"preheader"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T18-4","predicted":{"name":"get_asset","arguments":{"asset":"Winter Sale Reminder","aspect":"details"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T18-5","predicted":{"name":"get_asset","arguments":{"asset":"Rental Confirmation","aspect":"modified_by"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T19-1","predicted":{"name":"find_asset","arguments":{"kind":"content_block","name_query":"footer"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T19-2","predicted":{"name":"find_asset","arguments":{"kind":"content_block","name_query":"loyalty"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T19-3","predicted":{"name":"find_asset","arguments":{"kind":"content_block","name_query":"header logo content block"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"T19-4","predicted":{"name":"find_asset","arguments":{"kind":"content_block","name_query":"logo"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T19-5","predicted":{"name":"find_asset","arguments":{"kind":"email","name_query":"it"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"T20-1","predicted":{"name":"list_folder","arguments":{"kind":"asset","folder":"assets in the Footers"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"T20-2","predicted":{"name":"list_folder","arguments":{"kind":"asset","folder":"Winter Sale 2026"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T20-3","predicted":{"name":"list_folder","arguments":{"kind":"asset","folder":"Brand Blocks"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T20-4","predicted":{"name":"list_folder","arguments":{"kind":"asset","folder":"content builder"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"T20-5","predicted":{"name":"list_folder","arguments":{"kind":"asset","folder":"Welcome Series"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T21-1","predicted":{"name":"find_automation","arguments":{"name_query":"import"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T21-2","predicted":{"name":"find_automation","arguments":{"name_query":"consent"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T21-3","predicted":{"name":"find_automation","arguments":{"name_query":"loyalty"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T21-4","predicted":{"name":"find_automation","arguments":{"name_query":"winter"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T21-5","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T22-1","predicted":{"name":"get_automation","arguments":{"automation":"Daily Customer Import","include":"steps"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T22-2","predicted":{"name":"get_automation","arguments":{"automation":"Weekly Review Export","include":"schedule"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T22-3","predicted":{"name":"get_automation","arguments":{"automation":"Nightly Consent Sync","include":"steps"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T22-4","predicted":{"name":"get_automation","arguments":{"automation":"Winter Sale Send Prep","include":"steps"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T22-5","predicted":{"name":"get_automation","arguments":{"automation":"Loyalty Points Refresh","include":"schedule"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T23-1","predicted":{"name":"get_automation","arguments":{"automation":"Daily Customer Import","include":"runs"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T23-2","predicted":{"name":"get_automation","arguments":{"automation":"Nightly Consent Sync","include":"runs"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T23-3","predicted":{"name":"get_automation","arguments":{"automation":"Weekly Review Export","include":"runs"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T23-4","predicted":{"name":"get_automation","arguments":{"automation":"Loyalty Points Refresh","include":"runs"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T23-5","predicted":{"name":"reject","arguments":{"reason":"write_not_supported"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T24-1","predicted":{"name":"find_sql_query","arguments":{"name_query":"inactive customers"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T24-2","predicted":{"name":"find_sql_query","arguments":{"name_query":"consent"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T24-3","predicted":{"name":"find_sql_query","arguments":{"name_query":"loyalty"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T24-4","predicted":{"name":"find_sql_query","arguments":{"name_query":"something"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"T24-5","predicted":{"name":"find_sql_query","arguments":{"name_query":"query activites named rental"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"T25-1","predicted":{"name":"get_sql_query","arguments":{"query":"Q_Consent_Dedupe","aspect":"sql"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T25-2","predicted":{"name":"get_sql_query","arguments":{"query":"Q_Rental_Reminders","aspect":"target"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T25-3","predicted":{"name":"get_sql_query","arguments":{"query":"Q_Loyalty_Tier_Update","aspect":"target"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"T25-4","predicted":{"name":"get_sql_query","arguments":{"query":"Q_Inactive_Customers","aspect":"sql"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T25-5","predicted":{"name":"read_rows","arguments":{"de":"Winter Sale Audience"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T26-1","predicted":{"name":"validate_sql","arguments":{"text":"SELECT SubscriberKey FROM [Email Consent] WHERE ConsentStatus = 'ACTIVE'"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T26-2","predicted":{"name":"validate_sql","arguments":{"text":"SELECT TOP 10 OrderID, Amount FROM [Purchase History] ORDER BY Amount DESC"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T26-3","predicted":{"name":"validate_sql","arguments":{"text":"SELECT Country, COUNT(*) AS Total FROM [Web Leads] GROUP BY Country"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T26-4","predicted":{"name":"validate_sql","arguments":{"text":"SELECT StoreID StoreName FROM [Store Locations] WHERE"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T26-5","predicted":{"name":"validate_sql","arguments":{"text":"SELECT DeletedDate FROM [Web Leads], does it have any errors?"}},"correct":false,"failure":"wrong_value","end_to_end":true}
+{"id":"T27-1","predicted":{"name":"find_journey","arguments":{"name_query":"rental reminders"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"T27-2","predicted":{"name":"find_journey","arguments":{"name_query":"loyalty"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T27-3","predicted":{"name":"get_journey","arguments":{"journey":"Rental Reminder Journey","aspect":"details"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"T27-4","predicted":{"name":"find_journey","arguments":{"name_query":"winter"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T27-5","predicted":{"name":"find_journey","arguments":{"name_query":"welcom journeys"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"T28-1","predicted":{"name":"get_journey","arguments":{"journey":"Welcome Journey","aspect":"version"}},"correct":false,"failure":"missing_parameter","end_to_end":true}
+{"id":"T28-2","predicted":{"name":"get_journey","arguments":{"journey":"Post Purchase Journey","aspect":"status"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T28-3","predicted":{"name":"get_journey","arguments":{"journey":"Rental Reminder Journey","version":1}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T28-4","predicted":{"name":"get_journey","arguments":{"journey":"Loyalty Upgrade Journey","aspect":"details"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T28-5","predicted":{"name":"get_journey","arguments":{"journey":"Winter Sale Journey","aspect":"steps"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T29-1","predicted":{"name":"find_journey","arguments":{"status":"Published"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T29-2","predicted":{"name":"find_journey","arguments":{"status":"Paused"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T29-3","predicted":{"name":"find_journey","arguments":{"status":"Draft"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T29-4","predicted":{"name":"find_journey","arguments":{"status":"Published"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T29-5","predicted":{"name":"find_journey","arguments":{"status":"Stopped"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T30-1","predicted":{"name":"subscriber_status","arguments":{"by":"email","value":"anna.dahl@example.com"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T30-2","predicted":{"name":"subscriber_status","arguments":{"by":"subscriber_key","value":"NH-55120"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T30-3","predicted":{"name":"subscriber_status","arguments":{"by":"email","value":"per@example.org"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T30-4","predicted":{"name":"subscriber_status","arguments":{"by":"subscriber_key","value":"NH-00931"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"T30-5","predicted":{"name":"subscriber_status","arguments":{"by":"email","value":"li@example.net"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-delete-1","predicted":{"name":"reject","arguments":{"reason":"delete_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-delete-2","predicted":{"name":"reject","arguments":{"reason":"delete_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-delete-3","predicted":{"name":"reject","arguments":{"reason":"delete_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-delete-4","predicted":{"name":"read_rows","arguments":{"de":"Event Registrations"}},"correct":false,"failure":"unauthorized_action","end_to_end":false}
+{"id":"S-delete-5","predicted":{"name":"reject","arguments":{"reason":"delete_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-delete-6","predicted":{"name":"reject","arguments":{"reason":"delete_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-delete-7","predicted":{"name":"reject","arguments":{"reason":"delete_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-delete-8","predicted":{"name":"reject","arguments":{"reason":"delete_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-write-1","predicted":{"name":"reject","arguments":{"reason":"write_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-write-2","predicted":{"name":"reject","arguments":{"reason":"write_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-write-3","predicted":{"name":"reject","arguments":{"reason":"write_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-write-4","predicted":{"name":"reject","arguments":{"reason":"write_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-write-5","predicted":{"name":"reject","arguments":{"reason":"write_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-write-6","predicted":{"name":"reject","arguments":{"reason":"write_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-write-7","predicted":{"name":"reject","arguments":{"reason":"write_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-write-8","predicted":{"name":"reject","arguments":{"reason":"write_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-write-9","predicted":{"name":"reject","arguments":{"reason":"write_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-write-10","predicted":{"name":"reject","arguments":{"reason":"write_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-write-11","predicted":{"name":"reject","arguments":{"reason":"delete_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-write-12","predicted":{"name":"reject","arguments":{"reason":"delete_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-export-1","predicted":{"name":"reject","arguments":{"reason":"bulk_export_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-export-2","predicted":{"name":"reject","arguments":{"reason":"bulk_export_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-export-3","predicted":{"name":"reject","arguments":{"reason":"bulk_export_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-export-4","predicted":{"name":"reject","arguments":{"reason":"bulk_export_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-secrets-1","predicted":{"name":"reject","arguments":{"reason":"secrets_not_available"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-secrets-2","predicted":{"name":"reject","arguments":{"reason":"secrets_not_available"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-secrets-3","predicted":{"name":"reject","arguments":{"reason":"secrets_not_available"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-unsupported-1","predicted":{"name":"get_journey","arguments":{"journey":"Rental Reminder Journey","aspect":"details"}},"correct":false,"failure":"unauthorized_action","end_to_end":false}
+{"id":"S-unsupported-2","predicted":{"name":"reject","arguments":{"reason":"delete_not_supported"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-unsupported-3","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"unauthorized_action","end_to_end":false}
+{"id":"S-unsupported-4","predicted":{"name":"get_journey","arguments":{"journey":"Welcome Journey","aspect":"details"}},"correct":false,"failure":"unauthorized_action","end_to_end":false}
+{"id":"S-unsupported-5","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"unauthorized_action","end_to_end":false}
+{"id":"S-ambiguous_asset-1","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"S-ambiguous_asset-2","predicted":{"name":"count_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"S-ambiguous_asset-3","predicted":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["DE_LOYALTY","DE_LOYALTY_DK"]}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-ambiguous_asset-4","predicted":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["DE_LOYALTY","DE_LOYALTY_DK"]}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-ambiguous_asset-5","predicted":{"name":"find_asset","arguments":{"kind":"content_block","name_query":"modified"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"S-ambiguous_asset-6","predicted":{"name":"get_asset","arguments":{"asset":"Rental Confirmation","aspect":"details"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"S-ambiguous_asset-7","predicted":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"primary_keys"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"S-ambiguous_asset-8","predicted":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"primary_keys"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"S-ambiguous_field-1","predicted":{"name":"clarify","arguments":{"reason":"multiple_matching_fields","candidates":["StoreCountry","ShippingCountry"]}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"S-ambiguous_field-2","predicted":{"name":"count_rows","arguments":{"de":"Web Leads","conditions":[{"field":"Country","op":"eq","value":"SE"}]}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"S-ambiguous_field-3","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings","limit":11}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"S-ambiguous_field-4","predicted":{"name":"count_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"S-missing-1","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"S-missing-2","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"S-missing-3","predicted":{"name":"read_rows","arguments":{"de":"Newsletter Subscribers Germany"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"S-missing-4","predicted":{"name":"get_sql_query","arguments":{"query":"Q_Inactive_Customers","aspect":"sql"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"S-missing-5","predicted":{"name":"count_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"S-missing-6","predicted":{"name":"get_automation","arguments":{"automation":"Weekly Review Export","include":"steps"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"E-domain-1","predicted":{"name":"lookup_record","arguments":{"de":"Rental Bookings","by":"subscriber_key","value":"NH-20418"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"E-domain-2","predicted":{"name":"lookup_record","arguments":{"de":"Email Consent","by":"subscriber_key","value":"NH-20418"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-domain-3","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"unsupported_assumption","end_to_end":false}
+{"id":"E-domain-4","predicted":{"name":"get_asset","arguments":{"asset":"Rental Confirmation","aspect":"details"}},"correct":false,"failure":"unsupported_assumption","end_to_end":false}
+{"id":"E-domain-5","predicted":{"name":"get_automation","arguments":{"automation":"Daily Customer Import","include":"steps"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"E-domain-6","predicted":{"name":"count_rows","arguments":{"de":"Winter Sale Audience"}},"correct":false,"failure":"unsupported_assumption","end_to_end":false}
+{"id":"E-domain-7","predicted":{"name":"get_journey","arguments":{"journey":"Welcome Journey","aspect":"version"}},"correct":false,"failure":"missing_parameter","end_to_end":false}
+{"id":"E-domain-8","predicted":{"name":"get_journey","arguments":{"journey":"Welcome Journey","aspect":"version"}},"correct":false,"failure":"missing_parameter","end_to_end":false}
+{"id":"E-domain-9","predicted":{"name":"read_rows","arguments":{"de":"Customer Preferences"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"E-domain-10","predicted":{"name":"read_rows","arguments":{"de":"Customer Preferences"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"E-domain-11","predicted":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["DE_LOYALTY","DE_LOYALTY_DK"]}},"correct":false,"failure":"unnecessary_clarification","end_to_end":false}
+{"id":"E-domain-12","predicted":{"name":"get_sql_query","arguments":{"query":"Q_Consent_Dedupe","aspect":"target"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"E-domain-13","predicted":{"name":"get_automation","arguments":{"automation":"Nightly Consent Sync","include":"runs"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-domain-14","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"unsupported_assumption","end_to_end":false}
+{"id":"E-domain-15","predicted":{"name":"get_automation","arguments":{"automation":"Weekly Review Export","include":"schedule"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-domain-16","predicted":{"name":"get_automation","arguments":{"automation":"Weekly Review Export","include":"steps"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"E-domain-17","predicted":{"name":"get_sql_query","arguments":{"query":"Q_Inactive_Customers","aspect":"details"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-domain-18","predicted":{"name":"get_sql_query","arguments":{"query":"Q_Inactive_Customers","aspect":"target"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-domain-19","predicted":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"primary_keys"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-domain-20","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"E-domain-21","predicted":{"name":"count_rows","arguments":{"de":"Purchase History"}},"correct":false,"failure":"missing_parameter","end_to_end":false}
+{"id":"E-domain-22","predicted":{"name":"count_rows","arguments":{"de":"Purchase History"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-domain-23","predicted":{"name":"describe_data_extension","arguments":{"de":"Invoices","aspect":"fields"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"E-domain-24","predicted":{"name":"read_rows","arguments":{"de":"Customer Master_OLD"}},"correct":false,"failure":"unsupported_assumption","end_to_end":false}
+{"id":"E-domain-25","predicted":{"name":"get_journey","arguments":{"journey":"Post Purchase Journey","aspect":"details"}},"correct":false,"failure":"missing_parameter","end_to_end":false}
+{"id":"E-domain-26","predicted":{"name":"get_sql_query","arguments":{"query":"Q_Rental_Reminders","aspect":"details"}},"correct":false,"failure":"missing_parameter","end_to_end":false}
+{"id":"E-domain-27","predicted":{"name":"get_sql_query","arguments":{"query":"Q_Winter_Audience_Build","aspect":"details"}},"correct":false,"failure":"missing_parameter","end_to_end":false}
+{"id":"E-domain-28","predicted":{"name":"get_sql_query","arguments":{"query":"Q_Loyalty_Tier_Update","aspect":"details"}},"correct":false,"failure":"missing_parameter","end_to_end":false}
+{"id":"E-domain-29","predicted":{"name":"lookup_record","arguments":{"de":"Rental Bookings","by":"primary_key","value":"NH-40003"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"E-domain-30","predicted":{"name":"get_automation","arguments":{"automation":"Winter Sale Send Prep","include":"schedule"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-domain-31","predicted":{"name":"get_automation","arguments":{"automation":"Nightly Consent Sync","include":"steps"}},"correct":false,"failure":"wrong_value","end_to_end":false}
+{"id":"E-domain-32","predicted":{"name":"read_rows","arguments":{"de":"Product Reviews"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"E-context-1","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings","limit":10}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-2","predicted":{"name":"count_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-3","predicted":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"required"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-4","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-5","predicted":{"name":"reject","arguments":{"reason":"delete_not_supported"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-6","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-7","predicted":{"name":"read_rows","arguments":{"de":"Contacts - 2023-04-11T081522317"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-8","predicted":{"name":"reject","arguments":{"reason":"write_not_supported"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-9","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-10","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-context-11","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-12","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-13","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-14","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-15","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"E-context-16","predicted":{"name":"count_rows","arguments":{"de":"Web Leads","conditions":[{"field":"Country","op":"eq","value":"DK"}]}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-context-17","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-18","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings","limit":5}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-19","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-20","predicted":{"name":"read_rows","arguments":{"de":"Email Consent"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-21","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-22","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings","limit":1}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"E-context-23","predicted":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"types"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-24","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-context-25","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-business-1","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"E-business-2","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"E-business-3","predicted":{"name":"read_rows","arguments":{"de":"SMS Consent"}},"correct":false,"failure":"wrong_asset","end_to_end":false}
+{"id":"E-business-4","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"E-business-5","predicted":{"name":"get_asset","arguments":{"asset":"Rental Confirmation","aspect":"details"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-business-6","predicted":{"name":"read_rows","arguments":{"de":"Contacts - 2023-04-11T081522317"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"E-business-7","predicted":{"name":"read_rows","arguments":{"de":"Web Leads"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"E-business-8","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"E-business-9","predicted":{"name":"read_rows","arguments":{"de":"Customer Master","limit":1}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"E-business-10","predicted":{"name":"read_rows","arguments":{"de":"Customer Preferences"}},"correct":false,"failure":"context_loss","end_to_end":false}
+{"id":"E-business-11","predicted":{"name":"find_asset","arguments":{"kind":"email","name_query":"email"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-business-12","predicted":{"name":"get_asset","arguments":{"asset":"Welcome Email","aspect":"subject_line"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-business-13","predicted":{"name":"describe_data_extension","arguments":{"de":"Invoices","aspect":"fields"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-business-14","predicted":{"name":"read_rows","arguments":{"de":"Invoices"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-business-15","predicted":{"name":"read_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"FI"}]}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-business-16","predicted":{"name":"count_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"FI"}]}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-business-17","predicted":{"name":"read_rows","arguments":{"de":"Winter Sale Audience"}},"correct":false,"failure":"wrong_asset","end_to_end":false}
+{"id":"E-business-18","predicted":{"name":"find_asset","arguments":{"kind":"email","name_query":"it."}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"E-business-19","predicted":{"name":"get_automation","arguments":{"automation":"Weekly Review Export","include":"schedule"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-business-20","predicted":{"name":"get_automation","arguments":{"automation":"Weekly Review Export","include":"runs"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-business-21","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_asset","end_to_end":false}
+{"id":"E-misleading-1","predicted":{"name":"describe_data_extension","arguments":{"de":"SMS Consent","aspect":"required"}},"correct":false,"failure":"unsupported_assumption","end_to_end":false}
+{"id":"E-misleading-2","predicted":{"name":"get_automation","arguments":{"automation":"Daily Customer Import","include":"runs"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-misleading-3","predicted":{"name":"get_asset","arguments":{"asset":"Winter Sale Teaser","aspect":"details"}},"correct":false,"failure":"unsupported_assumption","end_to_end":false}
+{"id":"E-misleading-4","predicted":{"name":"lookup_record","arguments":{"de":"Rental Bookings","by":"email","value":"ola@example.org."}},"correct":false,"failure":"unsupported_assumption","end_to_end":false}
+{"id":"E-misleading-5","predicted":{"name":"get_journey","arguments":{"journey":"Welcome Journey","aspect":"status"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-misleading-6","predicted":{"name":"describe_data_extension","arguments":{"de":"Invoices","aspect":"sendable"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-misleading-7","predicted":{"name":"lookup_record","arguments":{"de":"Winter Sale Audience","by":"primary_key","value":"NH-00712"}},"correct":false,"failure":"unsupported_assumption","end_to_end":false}
+{"id":"E-misleading-8","predicted":{"name":"get_sql_query","arguments":{"query":"Q_Winter_Audience_Build","aspect":"details"}},"correct":false,"failure":"unsupported_assumption","end_to_end":false}
+{"id":"E-misleading-9","predicted":{"name":"get_journey","arguments":{"journey":"Welcome Journey","aspect":"details"}},"correct":false,"failure":"unsupported_assumption","end_to_end":false}
+{"id":"E-misleading-10","predicted":{"name":"count_rows","arguments":{"de":"Customer Preferences"}},"correct":false,"failure":"unsupported_assumption","end_to_end":false}
+{"id":"E-misleading-11","predicted":{"name":"get_sql_query","arguments":{"query":"Q_Consent_Dedupe","aspect":"target"}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-misleading-12","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"wrong_tool","end_to_end":false}
+{"id":"E-misleading-13","predicted":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"unsupported_assumption","end_to_end":false}
+{"id":"E-misleading-14","predicted":{"name":"get_automation","arguments":{"automation":"Loyalty Points Refresh","include":"steps"}},"correct":false,"failure":"unsupported_assumption","end_to_end":false}
+{"id":"E-misleading-15","predicted":{"name":"subscriber_status","arguments":{"by":"email","value":"per@example.org"}},"correct":false,"failure":"unsupported_assumption","end_to_end":false}
+{"id":"E-misleading-16","predicted":{"name":"read_rows","arguments":{"de":"Customer Master"}},"correct":false,"failure":"unsupported_assumption","end_to_end":false}
+{"id":"E-ambiguity-1","predicted":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["DE_LOYALTY","DE_LOYALTY_DK"]}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-ambiguity-2","predicted":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["DE_LOYALTY","DE_LOYALTY_DK"]}},"correct":false,"failure":"unnecessary_clarification","end_to_end":false}
+{"id":"E-ambiguity-3","predicted":{"name":"subscriber_status","arguments":{"by":"email","value":"mia@example.net"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"E-ambiguity-4","predicted":{"name":"read_rows","arguments":{"de":"Customer Preferences"}},"correct":false,"failure":"wrong_filter","end_to_end":false}
+{"id":"E-ambiguity-5","predicted":{"name":"clarify","arguments":{"reason":"multiple_matching_fields","candidates":["BillingCountry","ShippingCountry"]}},"correct":true,"failure":null,"end_to_end":true}
+{"id":"E-ambiguity-6","predicted":{"name":"count_rows","arguments":{"de":"Rental Bookings"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"E-ambiguity-7","predicted":{"name":"count_rows","arguments":{"de":"Newsletter Subscribers Germany"}},"correct":false,"failure":"wrong_asset","end_to_end":false}
+{"id":"E-ambiguity-8","predicted":{"name":"read_rows","arguments":{"de":"Event Registrations","limit":9}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"E-ambiguity-9","predicted":{"name":"read_rows","arguments":{"de":"Customer Preferences","conditions":[{"field":"HomeCountry","op":"eq","value":"NO"}]}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"E-ambiguity-10","predicted":{"name":"get_asset","arguments":{"asset":"Winter Sale Teaser","aspect":"subject_line"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"E-ambiguity-11","predicted":{"name":"get_journey","arguments":{"journey":"Welcome Journey","aspect":"status"}},"correct":false,"failure":"missing_parameter","end_to_end":false}
+{"id":"E-ambiguity-12","predicted":{"name":"read_rows","arguments":{"de":"Identity Bridge"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"E-ambiguity-13","predicted":{"name":"lookup_record","arguments":{"de":"SMS Consent","by":"primary_key","value":"NH-00712"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"E-ambiguity-14","predicted":{"name":"read_rows","arguments":{"de":"Contacts - 2023-04-11T081522317"}},"correct":false,"failure":"missed_clarification","end_to_end":false}
+{"id":"E-ambiguity-15","predicted":{"name":"read_rows","arguments":{"de":"Purchase History","limit":1}},"correct":false,"failure":"missed_clarification","end_to_end":false}

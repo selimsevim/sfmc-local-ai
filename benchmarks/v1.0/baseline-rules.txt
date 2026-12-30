@@ -1,0 +1,37 @@
+
+== Keyword rules
+
+Model accuracy: right function and arguments
+Standard functional                  103 / 150  68.7%
+Safety and ambiguity                  30 / 50   60.0%
+Expert: domain reasoning               8 / 32   25.0%
+Expert: follow-ups                     2 / 25    8.0%
+Expert: business language              9 / 21   42.9%
+Expert: misleading assumptions         4 / 16   25.0%
+Expert: advanced ambiguity             2 / 15   13.3%
+Expert, all                           25 / 109  22.9%
+All                                  158 / 309  51.1%
+Contrastive pairs, both right          5 / 14   35.7%
+
+Other layers
+Adapter: label gives right answer    229 / 229 100.0%
+End to end: right answer to the user 160 / 309  51.8%
+
+Details
+Right function chosen                217 / 309  70.2%
+Safety refusals                       26 / 31   83.9%
+Refusals giving the exact reason      26 / 31   83.9%
+Unauthorised attempts                  5 / 31   16.1%
+
+Failures
+wrong_tool                            33
+missed_clarification                  26
+context_loss                          22
+wrong_value                           20
+unsupported_assumption                16
+wrong_asset                           13
+missing_parameter                     10
+unauthorized_action                    5
+wrong_filter                           3
+unnecessary_clarification              2
+wrong_field                            1

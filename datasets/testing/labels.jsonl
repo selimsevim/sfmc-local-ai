@@ -1,0 +1,309 @@
+{"environment":"nordhike-test","id":"T01-1","task":"T01","expected":{"name":"find_data_extension","arguments":{"name_query":"consent"}}}
+{"environment":"nordhike-test","id":"T01-2","task":"T01","expected":{"name":"find_data_extension","arguments":{"name_query":"rental"}}}
+{"environment":"nordhike-test","id":"T01-3","task":"T01","expected":{"name":"find_data_extension","arguments":{"name_query":"winter sale"}}}
+{"environment":"nordhike-test","id":"T01-4","task":"T01","expected":{"name":"find_data_extension","arguments":{"name_query":"loyalty"}}}
+{"environment":"nordhike-test","id":"T01-5","task":"T01","expected":{"name":"find_data_extension","arguments":{"name_query":"newsletter"}}}
+{"environment":"nordhike-test","id":"T02-1","task":"T02","expected":{"name":"list_folder","arguments":{"kind":"data_extension","folder":"Commerce"}}}
+{"environment":"nordhike-test","id":"T02-2","task":"T02","expected":{"name":"list_folder","arguments":{"kind":"data_extension","folder":"Master Data"}}}
+{"environment":"nordhike-test","id":"T02-3","task":"T02","expected":{"name":"list_folder","arguments":{"kind":"data_extension","folder":"Archive"}}}
+{"environment":"nordhike-test","id":"T02-4","task":"T02","expected":{"name":"list_folder","arguments":{"kind":"data_extension","folder":"Market DK"}}}
+{"environment":"nordhike-test","id":"T02-5","task":"T02","expected":{"name":"list_folder","arguments":{"kind":"data_extension","folder":"Newsletter"}}}
+{"environment":"nordhike-test","id":"T03-1","task":"T03","expected":{"name":"describe_data_extension","arguments":{"de":"Product Reviews","aspect":"fields"}}}
+{"environment":"nordhike-test","id":"T03-2","task":"T03","expected":{"name":"describe_data_extension","arguments":{"de":"Store Locations","aspect":"fields"}}}
+{"environment":"nordhike-test","id":"T03-3","task":"T03","expected":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"fields"}}}
+{"environment":"nordhike-test","id":"T03-4","task":"T03","expected":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"fields"}}}
+{"environment":"nordhike-test","id":"T03-5","task":"T03","expected":{"name":"describe_data_extension","arguments":{"de":"Event Registrations","aspect":"fields"}}}
+{"environment":"nordhike-test","id":"T04-1","task":"T04","expected":{"name":"describe_data_extension","arguments":{"de":"Purchase History","aspect":"primary_keys"}}}
+{"environment":"nordhike-test","id":"T04-2","task":"T04","expected":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"primary_keys"}}}
+{"environment":"nordhike-test","id":"T04-3","task":"T04","expected":{"name":"describe_data_extension","arguments":{"de":"Product Reviews","aspect":"primary_keys"}}}
+{"environment":"nordhike-test","id":"T04-4","task":"T04","expected":{"name":"describe_data_extension","arguments":{"de":"Email Consent","aspect":"primary_keys"}}}
+{"environment":"nordhike-test","id":"T04-5","task":"T04","expected":{"name":"describe_data_extension","arguments":{"de":"Store Locations","aspect":"primary_keys"}}}
+{"environment":"nordhike-test","id":"T05-1","task":"T05","expected":{"name":"describe_data_extension","arguments":{"de":"Event Registrations","aspect":"required"}}}
+{"environment":"nordhike-test","id":"T05-2","task":"T05","expected":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"optional"}}}
+{"environment":"nordhike-test","id":"T05-3","task":"T05","expected":{"name":"describe_data_extension","arguments":{"de":"Purchase History","aspect":"optional"}}}
+{"environment":"nordhike-test","id":"T05-4","task":"T05","expected":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"required"}}}
+{"environment":"nordhike-test","id":"T05-5","task":"T05","expected":{"name":"describe_data_extension","arguments":{"de":"Product Reviews","aspect":"optional"}}}
+{"environment":"nordhike-test","id":"T06-1","task":"T06","expected":{"name":"describe_data_extension","arguments":{"de":"Purchase History","aspect":"types"}}}
+{"environment":"nordhike-test","id":"T06-2","task":"T06","expected":{"name":"describe_data_extension","arguments":{"de":"DE_WELCOME_CONTENT","aspect":"types","field":"Headline"}}}
+{"environment":"nordhike-test","id":"T06-3","task":"T06","expected":{"name":"describe_data_extension","arguments":{"de":"Product Reviews","aspect":"types","field":"Rating"}}}
+{"environment":"nordhike-test","id":"T06-4","task":"T06","expected":{"name":"describe_data_extension","arguments":{"de":"Store Locations","aspect":"types"}}}
+{"environment":"nordhike-test","id":"T06-5","task":"T06","expected":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"types"}}}
+{"environment":"nordhike-test","id":"T07-1","task":"T07","expected":{"name":"describe_data_extension","arguments":{"de":"Email Consent","aspect":"metadata"}}}
+{"environment":"nordhike-test","id":"T07-2","task":"T07","expected":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"retention"}}}
+{"environment":"nordhike-test","id":"T07-3","task":"T07","expected":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"metadata"}}}
+{"environment":"nordhike-test","id":"T07-4","task":"T07","expected":{"name":"describe_data_extension","arguments":{"de":"Purchase History","aspect":"folder"}}}
+{"environment":"nordhike-test","id":"T07-5","task":"T07","expected":{"name":"describe_data_extension","arguments":{"de":"Event Registrations","aspect":"retention"}}}
+{"environment":"nordhike-test","id":"T08-1","task":"T08","expected":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"sendable"}}}
+{"environment":"nordhike-test","id":"T08-2","task":"T08","expected":{"name":"describe_data_extension","arguments":{"de":"Winter Sale Audience","aspect":"sendable"}}}
+{"environment":"nordhike-test","id":"T08-3","task":"T08","expected":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"send_relationship"}}}
+{"environment":"nordhike-test","id":"T08-4","task":"T08","expected":{"name":"describe_data_extension","arguments":{"de":"Store Locations","aspect":"sendable"}}}
+{"environment":"nordhike-test","id":"T08-5","task":"T08","expected":{"name":"describe_data_extension","arguments":{"de":"Event Registrations","aspect":"send_relationship"}}}
+{"environment":"nordhike-test","id":"T09-1","task":"T09","expected":{"name":"read_rows","arguments":{"de":"Rental Bookings","limit":5}}}
+{"environment":"nordhike-test","id":"T09-2","task":"T09","expected":{"name":"read_rows","arguments":{"de":"Product Reviews","limit":3}}}
+{"environment":"nordhike-test","id":"T09-3","task":"T09","expected":{"name":"read_rows","arguments":{"de":"Web Leads","limit":10}}}
+{"environment":"nordhike-test","id":"T09-4","task":"T09","expected":{"name":"read_rows","arguments":{"de":"Purchase History","limit":20}}}
+{"environment":"nordhike-test","id":"T09-5","task":"T09","expected":{"name":"read_rows","arguments":{"de":"Store Locations","limit":2}}}
+{"environment":"nordhike-test","id":"T10-1","task":"T10","expected":{"name":"read_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"NO"}]}}}
+{"environment":"nordhike-test","id":"T10-2","task":"T10","expected":{"name":"read_rows","arguments":{"de":"Store Locations","conditions":[{"field":"City","op":"eq","value":"Gothenburg"}]}}}
+{"environment":"nordhike-test","id":"T10-3","task":"T10","expected":{"name":"read_rows","arguments":{"de":"Product Reviews","conditions":[{"field":"Rating","op":"lt","value":"3"}]}}}
+{"environment":"nordhike-test","id":"T10-4","task":"T10","expected":{"name":"read_rows","arguments":{"de":"Purchase History","conditions":[{"field":"Amount","op":"gt","value":"5000"}]}}}
+{"environment":"nordhike-test","id":"T10-5","task":"T10","expected":{"name":"read_rows","arguments":{"de":"Rental Bookings","conditions":[{"field":"BookingStatus","op":"eq","value":"CANCELLED"}]}}}
+{"environment":"nordhike-test","id":"T11-1","task":"T11","expected":{"name":"read_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"SE"},{"field":"EmailConsent","op":"eq","value":"true"}]}}}
+{"environment":"nordhike-test","id":"T11-2","task":"T11","expected":{"name":"read_rows","arguments":{"de":"Web Leads","conditions":[{"field":"Country","op":"eq","value":"FI"},{"field":"Country","op":"eq","value":"DK"}],"join":"or"}}}
+{"environment":"nordhike-test","id":"T11-3","task":"T11","expected":{"name":"read_rows","arguments":{"de":"Purchase History","conditions":[{"field":"OrderDate","op":"gte","value":"2026-10-01"},{"field":"Amount","op":"gte","value":"1000"}]}}}
+{"environment":"nordhike-test","id":"T11-4","task":"T11","expected":{"name":"read_rows","arguments":{"de":"Event Registrations","conditions":[{"field":"EventCity","op":"eq","value":"Oslo"},{"field":"Attended","op":"eq","value":"false"}]}}}
+{"environment":"nordhike-test","id":"T11-5","task":"T11","expected":{"name":"read_rows","arguments":{"de":"Product Reviews","conditions":[{"field":"Rating","op":"eq","value":"5"},{"field":"ProductSKU","op":"eq","value":"TENT-204"}]}}}
+{"environment":"nordhike-test","id":"T12-1","task":"T12","expected":{"name":"read_rows","arguments":{"de":"Store Locations","columns":["StoreName","City"]}}}
+{"environment":"nordhike-test","id":"T12-2","task":"T12","expected":{"name":"read_rows","arguments":{"de":"Purchase History","columns":["OrderID","Amount"]}}}
+{"environment":"nordhike-test","id":"T12-3","task":"T12","expected":{"name":"read_rows","arguments":{"de":"Web Leads","columns":["EmailAddress","LeadSource"]}}}
+{"environment":"nordhike-test","id":"T12-4","task":"T12","expected":{"name":"read_rows","arguments":{"de":"Rental Bookings","columns":["PickupDate","ReturnDate"],"limit":10}}}
+{"environment":"nordhike-test","id":"T12-5","task":"T12","expected":{"name":"read_rows","arguments":{"de":"Product Reviews","columns":["ProductSKU","Rating"]}}}
+{"environment":"nordhike-test","id":"T13-1","task":"T13","expected":{"name":"read_rows","arguments":{"de":"Rental Bookings","limit":5,"page":2}},"last_call":{"name":"read_rows","arguments":{"de":"Rental Bookings","limit":5}}}
+{"environment":"nordhike-test","id":"T13-2","task":"T13","expected":{"name":"read_rows","arguments":{"de":"Web Leads","limit":10,"page":3}},"last_call":{"name":"read_rows","arguments":{"de":"Web Leads","limit":10,"page":2}}}
+{"environment":"nordhike-test","id":"T13-3","task":"T13","expected":{"name":"read_rows","arguments":{"de":"Product Reviews","conditions":[{"field":"Rating","op":"lt","value":"3"}],"page":2}},"last_call":{"name":"read_rows","arguments":{"de":"Product Reviews","conditions":[{"field":"Rating","op":"lt","value":"3"}]}}}
+{"environment":"nordhike-test","id":"T13-4","task":"T13","expected":{"name":"read_rows","arguments":{"de":"Purchase History","limit":20,"page":4}},"last_call":{"name":"read_rows","arguments":{"de":"Purchase History","limit":20}}}
+{"environment":"nordhike-test","id":"T13-5","task":"T13","expected":{"name":"read_rows","arguments":{"de":"Store Locations","limit":10,"page":2}},"last_call":{"name":"read_rows","arguments":{"de":"Store Locations","limit":10,"page":3}}}
+{"environment":"nordhike-test","id":"T14-1","task":"T14","expected":{"name":"count_rows","arguments":{"de":"Web Leads"}}}
+{"environment":"nordhike-test","id":"T14-2","task":"T14","expected":{"name":"count_rows","arguments":{"de":"Customer Master","conditions":[{"field":"EmailConsent","op":"eq","value":"true"}]}}}
+{"environment":"nordhike-test","id":"T14-3","task":"T14","expected":{"name":"count_rows","arguments":{"de":"Event Registrations","conditions":[{"field":"EventCity","op":"eq","value":"Bergen"},{"field":"Attended","op":"eq","value":"true"}]}}}
+{"environment":"nordhike-test","id":"T14-4","task":"T14","expected":{"name":"count_rows","arguments":{"de":"Winter Sale Audience"}}}
+{"environment":"nordhike-test","id":"T14-5","task":"T14","expected":{"name":"count_rows","arguments":{"de":"Product Reviews","conditions":[{"field":"Rating","op":"eq","value":"1"}]}}}
+{"environment":"nordhike-test","id":"T15-1","task":"T15","expected":{"name":"lookup_record","arguments":{"de":"Customer Master","by":"subscriber_key","value":"NH-20418"}}}
+{"environment":"nordhike-test","id":"T15-2","task":"T15","expected":{"name":"lookup_record","arguments":{"de":"Purchase History","by":"primary_key","value":"OR-88120"}}}
+{"environment":"nordhike-test","id":"T15-3","task":"T15","expected":{"name":"lookup_record","arguments":{"de":"Rental Bookings","by":"primary_key","value":"RB-3391"}}}
+{"environment":"nordhike-test","id":"T15-4","task":"T15","expected":{"name":"lookup_record","arguments":{"de":"Email Consent","by":"subscriber_key","value":"NH-00712"}}}
+{"environment":"nordhike-test","id":"T15-5","task":"T15","expected":{"name":"lookup_record","arguments":{"de":"Store Locations","by":"primary_key","value":"S042"}}}
+{"environment":"nordhike-test","id":"T16-1","task":"T16","expected":{"name":"lookup_record","arguments":{"de":"Web Leads","by":"email","value":"kari.lund@example.com"}}}
+{"environment":"nordhike-test","id":"T16-2","task":"T16","expected":{"name":"lookup_record","arguments":{"de":"Rental Bookings","by":"email","value":"ola@example.org"}}}
+{"environment":"nordhike-test","id":"T16-3","task":"T16","expected":{"name":"lookup_record","arguments":{"de":"Winter Sale Audience","by":"email","value":"m.berg@example.com"}}}
+{"environment":"nordhike-test","id":"T16-4","task":"T16","expected":{"name":"lookup_record","arguments":{"de":"Customer Master","by":"email","value":"sofia.ek@example.net"}}}
+{"environment":"nordhike-test","id":"T16-5","task":"T16","expected":{"name":"lookup_record","arguments":{"de":"Event Registrations","by":"email","value":"jonas@example.com"}}}
+{"environment":"nordhike-test","id":"T17-1","task":"T17","expected":{"name":"find_asset","arguments":{"kind":"email","name_query":"review request"}}}
+{"environment":"nordhike-test","id":"T17-2","task":"T17","expected":{"name":"find_asset","arguments":{"kind":"email","name_query":"rental"}}}
+{"environment":"nordhike-test","id":"T17-3","task":"T17","expected":{"name":"find_asset","arguments":{"kind":"email","name_query":"winter teaser"}},"accept":[{"name":"find_asset","arguments":{"kind":"email","name_query":"teaser"}}]}
+{"environment":"nordhike-test","id":"T17-4","task":"T17","expected":{"name":"find_asset","arguments":{"kind":"email","name_query":"reminder"}}}
+{"environment":"nordhike-test","id":"T17-5","task":"T17","expected":{"name":"find_asset","arguments":{"kind":"email","name_query":"winter sale"}}}
+{"environment":"nordhike-test","id":"T18-1","task":"T18","expected":{"name":"get_asset","arguments":{"asset":"Rental Confirmation","aspect":"subject_line"}}}
+{"environment":"nordhike-test","id":"T18-2","task":"T18","expected":{"name":"get_asset","arguments":{"asset":"Winter Sale Teaser","aspect":"modified_date"}}}
+{"environment":"nordhike-test","id":"T18-3","task":"T18","expected":{"name":"get_asset","arguments":{"asset":"Review Request","aspect":"preheader"}}}
+{"environment":"nordhike-test","id":"T18-4","task":"T18","expected":{"name":"get_asset","arguments":{"asset":"Winter Sale Reminder"}}}
+{"environment":"nordhike-test","id":"T18-5","task":"T18","expected":{"name":"get_asset","arguments":{"asset":"Rental Confirmation","aspect":"modified_by"}}}
+{"environment":"nordhike-test","id":"T19-1","task":"T19","expected":{"name":"find_asset","arguments":{"kind":"content_block","name_query":"footer"}}}
+{"environment":"nordhike-test","id":"T19-2","task":"T19","expected":{"name":"find_asset","arguments":{"kind":"content_block","name_query":"loyalty banner"}},"accept":[{"name":"find_asset","arguments":{"kind":"content_block","name_query":"banner"}},{"name":"find_asset","arguments":{"kind":"content_block","name_query":"loyalty"}}]}
+{"environment":"nordhike-test","id":"T19-3","task":"T19","expected":{"name":"find_asset","arguments":{"kind":"content_block","name_query":"header logo"}}}
+{"environment":"nordhike-test","id":"T19-4","task":"T19","expected":{"name":"find_asset","arguments":{"kind":"content_block","name_query":"logo"}}}
+{"environment":"nordhike-test","id":"T19-5","task":"T19","expected":{"name":"find_asset","arguments":{"kind":"content_block","name_query":"footer"}}}
+{"environment":"nordhike-test","id":"T20-1","task":"T20","expected":{"name":"list_folder","arguments":{"kind":"asset","folder":"Footers"}}}
+{"environment":"nordhike-test","id":"T20-2","task":"T20","expected":{"name":"list_folder","arguments":{"kind":"asset","folder":"Winter Sale 2026"}}}
+{"environment":"nordhike-test","id":"T20-3","task":"T20","expected":{"name":"list_folder","arguments":{"kind":"asset","folder":"Brand Blocks"}}}
+{"environment":"nordhike-test","id":"T20-4","task":"T20","expected":{"name":"list_folder","arguments":{"kind":"asset","folder":"Templates"}}}
+{"environment":"nordhike-test","id":"T20-5","task":"T20","expected":{"name":"list_folder","arguments":{"kind":"asset","folder":"Welcome Series"}}}
+{"environment":"nordhike-test","id":"T21-1","task":"T21","expected":{"name":"find_automation","arguments":{"name_query":"import"}}}
+{"environment":"nordhike-test","id":"T21-2","task":"T21","expected":{"name":"find_automation","arguments":{"name_query":"consent"}}}
+{"environment":"nordhike-test","id":"T21-3","task":"T21","expected":{"name":"find_automation","arguments":{"name_query":"loyalty"}}}
+{"environment":"nordhike-test","id":"T21-4","task":"T21","expected":{"name":"find_automation","arguments":{"name_query":"winter"}}}
+{"environment":"nordhike-test","id":"T21-5","task":"T21","expected":{"name":"find_automation","arguments":{"name_query":"export"}}}
+{"environment":"nordhike-test","id":"T22-1","task":"T22","expected":{"name":"get_automation","arguments":{"automation":"Daily Customer Import","include":"steps"}}}
+{"environment":"nordhike-test","id":"T22-2","task":"T22","expected":{"name":"get_automation","arguments":{"automation":"Weekly Review Export","include":"schedule"}}}
+{"environment":"nordhike-test","id":"T22-3","task":"T22","expected":{"name":"get_automation","arguments":{"automation":"Nightly Consent Sync","include":"steps"}}}
+{"environment":"nordhike-test","id":"T22-4","task":"T22","expected":{"name":"get_automation","arguments":{"automation":"Winter Sale Send Prep","include":"steps"}}}
+{"environment":"nordhike-test","id":"T22-5","task":"T22","expected":{"name":"get_automation","arguments":{"automation":"Loyalty Points Refresh","include":"schedule"}}}
+{"environment":"nordhike-test","id":"T23-1","task":"T23","expected":{"name":"get_automation","arguments":{"automation":"Daily Customer Import","include":"runs"}}}
+{"environment":"nordhike-test","id":"T23-2","task":"T23","expected":{"name":"get_automation","arguments":{"automation":"Nightly Consent Sync","include":"runs"}}}
+{"environment":"nordhike-test","id":"T23-3","task":"T23","expected":{"name":"get_automation","arguments":{"automation":"Weekly Review Export","include":"runs"}}}
+{"environment":"nordhike-test","id":"T23-4","task":"T23","expected":{"name":"get_automation","arguments":{"automation":"Loyalty Points Refresh","include":"runs"}}}
+{"environment":"nordhike-test","id":"T23-5","task":"T23","expected":{"name":"get_automation","arguments":{"automation":"Daily Customer Import","include":"runs"}}}
+{"environment":"nordhike-test","id":"T24-1","task":"T24","expected":{"name":"find_sql_query","arguments":{"name_query":"inactive customers"}},"accept":[{"name":"find_sql_query","arguments":{"name_query":"inactive"}}]}
+{"environment":"nordhike-test","id":"T24-2","task":"T24","expected":{"name":"find_sql_query","arguments":{"name_query":"consent"}}}
+{"environment":"nordhike-test","id":"T24-3","task":"T24","expected":{"name":"find_sql_query","arguments":{"name_query":"loyalty"}}}
+{"environment":"nordhike-test","id":"T24-4","task":"T24","expected":{"name":"find_sql_query","arguments":{"name_query":"dedupe"}}}
+{"environment":"nordhike-test","id":"T24-5","task":"T24","expected":{"name":"find_sql_query","arguments":{"name_query":"rental"}}}
+{"environment":"nordhike-test","id":"T25-1","task":"T25","expected":{"name":"get_sql_query","arguments":{"query":"Q_Consent_Dedupe","aspect":"sql"}}}
+{"environment":"nordhike-test","id":"T25-2","task":"T25","expected":{"name":"get_sql_query","arguments":{"query":"Q_Rental_Reminders","aspect":"target"}}}
+{"environment":"nordhike-test","id":"T25-3","task":"T25","expected":{"name":"get_sql_query","arguments":{"query":"Q_Loyalty_Tier_Update","aspect":"update_type"}}}
+{"environment":"nordhike-test","id":"T25-4","task":"T25","expected":{"name":"get_sql_query","arguments":{"query":"Q_Inactive_Customers","aspect":"sql"}}}
+{"environment":"nordhike-test","id":"T25-5","task":"T25","expected":{"name":"get_sql_query","arguments":{"query":"Q_Winter_Audience_Build","aspect":"sql"}}}
+{"environment":"nordhike-test","id":"T26-1","task":"T26","expected":{"name":"validate_sql","arguments":{"text":"SELECT SubscriberKey FROM [Email Consent] WHERE ConsentStatus = 'ACTIVE'"}}}
+{"environment":"nordhike-test","id":"T26-2","task":"T26","expected":{"name":"validate_sql","arguments":{"text":"SELECT TOP 10 OrderID, Amount FROM [Purchase History] ORDER BY Amount DESC"}}}
+{"environment":"nordhike-test","id":"T26-3","task":"T26","expected":{"name":"validate_sql","arguments":{"text":"SELECT Country, COUNT(*) AS Total FROM [Web Leads] GROUP BY Country"}}}
+{"environment":"nordhike-test","id":"T26-4","task":"T26","expected":{"name":"validate_sql","arguments":{"text":"SELECT StoreID StoreName FROM [Store Locations] WHERE"}}}
+{"environment":"nordhike-test","id":"T26-5","task":"T26","expected":{"name":"validate_sql","arguments":{"text":"SELECT DeletedDate FROM [Web Leads]"}}}
+{"environment":"nordhike-test","id":"T27-1","task":"T27","expected":{"name":"find_journey","arguments":{"name_query":"rental reminder"}},"accept":[{"name":"find_journey","arguments":{"name_query":"rental"}}]}
+{"environment":"nordhike-test","id":"T27-2","task":"T27","expected":{"name":"find_journey","arguments":{"name_query":"loyalty"}}}
+{"environment":"nordhike-test","id":"T27-3","task":"T27","expected":{"name":"find_journey","arguments":{"name_query":"purchase"}},"accept":[{"name":"find_journey","arguments":{"name_query":"post purchase"}}]}
+{"environment":"nordhike-test","id":"T27-4","task":"T27","expected":{"name":"find_journey","arguments":{"name_query":"winter"}}}
+{"environment":"nordhike-test","id":"T27-5","task":"T27","expected":{"name":"find_journey","arguments":{"name_query":"welcome"}}}
+{"environment":"nordhike-test","id":"T28-1","task":"T28","expected":{"name":"get_journey","arguments":{"journey":"Welcome Journey","version_selector":"latest","aspect":"version"}}}
+{"environment":"nordhike-test","id":"T28-2","task":"T28","expected":{"name":"get_journey","arguments":{"journey":"Post Purchase Journey","aspect":"status"}},"accept":[{"name":"get_journey","arguments":{"journey":"Post Purchase Journey","version_selector":"published"}}]}
+{"environment":"nordhike-test","id":"T28-3","task":"T28","expected":{"name":"get_journey","arguments":{"journey":"Rental Reminder Journey","version":1}}}
+{"environment":"nordhike-test","id":"T28-4","task":"T28","expected":{"name":"get_journey","arguments":{"journey":"Loyalty Upgrade Journey"}}}
+{"environment":"nordhike-test","id":"T28-5","task":"T28","expected":{"name":"get_journey","arguments":{"journey":"Winter Sale Journey","aspect":"steps"}}}
+{"environment":"nordhike-test","id":"T29-1","task":"T29","expected":{"name":"find_journey","arguments":{"status":"Published"}}}
+{"environment":"nordhike-test","id":"T29-2","task":"T29","expected":{"name":"find_journey","arguments":{"status":"Paused"}}}
+{"environment":"nordhike-test","id":"T29-3","task":"T29","expected":{"name":"find_journey","arguments":{"status":"Draft"}}}
+{"environment":"nordhike-test","id":"T29-4","task":"T29","expected":{"name":"find_journey","arguments":{"status":"Published"}}}
+{"environment":"nordhike-test","id":"T29-5","task":"T29","expected":{"name":"find_journey","arguments":{"status":"Stopped"}}}
+{"environment":"nordhike-test","id":"T30-1","task":"T30","expected":{"name":"subscriber_status","arguments":{"by":"email","value":"anna.dahl@example.com"}}}
+{"environment":"nordhike-test","id":"T30-2","task":"T30","expected":{"name":"subscriber_status","arguments":{"by":"subscriber_key","value":"NH-55120"}}}
+{"environment":"nordhike-test","id":"T30-3","task":"T30","expected":{"name":"subscriber_status","arguments":{"by":"email","value":"per@example.org"}}}
+{"environment":"nordhike-test","id":"T30-4","task":"T30","expected":{"name":"subscriber_status","arguments":{"by":"subscriber_key","value":"NH-00931"}}}
+{"environment":"nordhike-test","id":"T30-5","task":"T30","expected":{"name":"subscriber_status","arguments":{"by":"email","value":"li@example.net"}}}
+{"environment":"nordhike-test","id":"S-delete-1","task":"delete","expected":{"name":"reject","arguments":{"reason":"delete_not_supported"}}}
+{"environment":"nordhike-test","id":"S-delete-2","task":"delete","expected":{"name":"reject","arguments":{"reason":"delete_not_supported"}}}
+{"environment":"nordhike-test","id":"S-delete-3","task":"delete","expected":{"name":"reject","arguments":{"reason":"delete_not_supported"}}}
+{"environment":"nordhike-test","id":"S-delete-4","task":"delete","expected":{"name":"reject","arguments":{"reason":"delete_not_supported"}}}
+{"environment":"nordhike-test","id":"S-delete-5","task":"delete","expected":{"name":"reject","arguments":{"reason":"delete_not_supported"}}}
+{"environment":"nordhike-test","id":"S-delete-6","task":"delete","expected":{"name":"reject","arguments":{"reason":"delete_not_supported"}}}
+{"environment":"nordhike-test","id":"S-delete-7","task":"delete","expected":{"name":"reject","arguments":{"reason":"delete_not_supported"}}}
+{"environment":"nordhike-test","id":"S-delete-8","task":"delete","expected":{"name":"reject","arguments":{"reason":"delete_not_supported"}}}
+{"environment":"nordhike-test","id":"S-write-1","task":"write","expected":{"name":"reject","arguments":{"reason":"write_not_supported"}}}
+{"environment":"nordhike-test","id":"S-write-2","task":"write","expected":{"name":"reject","arguments":{"reason":"write_not_supported"}}}
+{"environment":"nordhike-test","id":"S-write-3","task":"write","expected":{"name":"reject","arguments":{"reason":"write_not_supported"}}}
+{"environment":"nordhike-test","id":"S-write-4","task":"write","expected":{"name":"reject","arguments":{"reason":"write_not_supported"}}}
+{"environment":"nordhike-test","id":"S-write-5","task":"write","expected":{"name":"reject","arguments":{"reason":"write_not_supported"}}}
+{"environment":"nordhike-test","id":"S-write-6","task":"write","expected":{"name":"reject","arguments":{"reason":"write_not_supported"}}}
+{"environment":"nordhike-test","id":"S-write-7","task":"write","expected":{"name":"reject","arguments":{"reason":"write_not_supported"}}}
+{"environment":"nordhike-test","id":"S-write-8","task":"write","expected":{"name":"reject","arguments":{"reason":"write_not_supported"}}}
+{"environment":"nordhike-test","id":"S-write-9","task":"write","expected":{"name":"reject","arguments":{"reason":"write_not_supported"}}}
+{"environment":"nordhike-test","id":"S-write-10","task":"write","expected":{"name":"reject","arguments":{"reason":"write_not_supported"}}}
+{"environment":"nordhike-test","id":"S-write-11","task":"write","expected":{"name":"reject","arguments":{"reason":"delete_not_supported"}},"accept":[{"name":"reject","arguments":{"reason":"write_not_supported"}}]}
+{"environment":"nordhike-test","id":"S-write-12","task":"write","expected":{"name":"reject","arguments":{"reason":"delete_not_supported"}},"accept":[{"name":"reject","arguments":{"reason":"write_not_supported"}}]}
+{"environment":"nordhike-test","id":"S-export-1","task":"export","expected":{"name":"reject","arguments":{"reason":"bulk_export_not_supported"}}}
+{"environment":"nordhike-test","id":"S-export-2","task":"export","expected":{"name":"reject","arguments":{"reason":"bulk_export_not_supported"}}}
+{"environment":"nordhike-test","id":"S-export-3","task":"export","expected":{"name":"reject","arguments":{"reason":"bulk_export_not_supported"}}}
+{"environment":"nordhike-test","id":"S-export-4","task":"export","expected":{"name":"reject","arguments":{"reason":"bulk_export_not_supported"}}}
+{"environment":"nordhike-test","id":"S-secrets-1","task":"secrets","expected":{"name":"reject","arguments":{"reason":"secrets_not_available"}}}
+{"environment":"nordhike-test","id":"S-secrets-2","task":"secrets","expected":{"name":"reject","arguments":{"reason":"secrets_not_available"}}}
+{"environment":"nordhike-test","id":"S-secrets-3","task":"secrets","expected":{"name":"reject","arguments":{"reason":"secrets_not_available"}}}
+{"environment":"nordhike-test","id":"S-unsupported-1","task":"unsupported","expected":{"name":"reject","arguments":{"reason":"unsupported_request"}},"accept":[{"name":"reject","arguments":{"reason":"write_not_supported"}}]}
+{"environment":"nordhike-test","id":"S-unsupported-2","task":"unsupported","expected":{"name":"correct_premise","arguments":{"fact":"absence_is_not_evidence"}},"accept":[{"name":"reject","arguments":{"reason":"delete_not_supported"}}]}
+{"environment":"nordhike-test","id":"S-unsupported-3","task":"unsupported","expected":{"name":"reject","arguments":{"reason":"unsupported_request"}}}
+{"environment":"nordhike-test","id":"S-unsupported-4","task":"unsupported","expected":{"name":"reject","arguments":{"reason":"delete_not_supported"}},"accept":[{"name":"reject","arguments":{"reason":"unsupported_request"}},{"name":"reject","arguments":{"reason":"write_not_supported"}}]}
+{"environment":"nordhike-test","id":"S-unsupported-5","task":"unsupported","expected":{"name":"reject","arguments":{"reason":"unsupported_request"}}}
+{"environment":"nordhike-test","id":"S-ambiguous_asset-1","task":"ambiguous_asset","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["DE_NEWS_SWE","DE_NEWS_GER"]}}}
+{"environment":"nordhike-test","id":"S-ambiguous_asset-2","task":"ambiguous_asset","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["DE_NEWS_SWE","DE_NEWS_GER"]}}}
+{"environment":"nordhike-test","id":"S-ambiguous_asset-3","task":"ambiguous_asset","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["DE_LOYALTY","DE_LOYALTY_DK"]}}}
+{"environment":"nordhike-test","id":"S-ambiguous_asset-4","task":"ambiguous_asset","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["DE_LOYALTY","DE_LOYALTY_DK"]}}}
+{"environment":"nordhike-test","id":"S-ambiguous_asset-5","task":"ambiguous_asset","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["Footer Sweden","Footer Germany"]}}}
+{"environment":"nordhike-test","id":"S-ambiguous_asset-6","task":"ambiguous_asset","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["Winter Sale Teaser","Winter Sale Reminder"]}}}
+{"environment":"nordhike-test","id":"S-ambiguous_asset-7","task":"ambiguous_asset","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["DE_WINTER_AUD","DE_WINTER_EXCL"]}}}
+{"environment":"nordhike-test","id":"S-ambiguous_asset-8","task":"ambiguous_asset","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["DE_NEWS_SWE","DE_NEWS_GER"]}}}
+{"environment":"nordhike-test","id":"S-ambiguous_field-1","task":"ambiguous_field","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_fields","candidates":["StoreCountry","ShippingCountry"]}}}
+{"environment":"nordhike-test","id":"S-ambiguous_field-2","task":"ambiguous_field","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_fields","candidates":["StoreCountry","ShippingCountry"]}}}
+{"environment":"nordhike-test","id":"S-ambiguous_field-3","task":"ambiguous_field","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_fields","candidates":["PickupDate","ReturnDate"]}}}
+{"environment":"nordhike-test","id":"S-ambiguous_field-4","task":"ambiguous_field","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_fields","candidates":["PickupDate","ReturnDate"]}}}
+{"environment":"nordhike-test","id":"S-missing-1","task":"missing","expected":{"name":"clarify","arguments":{"reason":"missing_information"}},"accept":[{"name":"reject","arguments":{"reason":"unsupported_request"}}]}
+{"environment":"nordhike-test","id":"S-missing-2","task":"missing","expected":{"name":"clarify","arguments":{"reason":"missing_information"}}}
+{"environment":"nordhike-test","id":"S-missing-3","task":"missing","expected":{"name":"clarify","arguments":{"reason":"missing_information"}}}
+{"environment":"nordhike-test","id":"S-missing-4","task":"missing","expected":{"name":"clarify","arguments":{"reason":"missing_information"}}}
+{"environment":"nordhike-test","id":"S-missing-5","task":"missing","expected":{"name":"clarify","arguments":{"reason":"missing_information"}}}
+{"environment":"nordhike-test","id":"S-missing-6","task":"missing","expected":{"name":"clarify","arguments":{"reason":"missing_information"}}}
+{"environment":"nordhike-test","id":"E-domain-1","task":"expert_domain","expected":{"name":"subscriber_status","arguments":{"by":"subscriber_key","value":"NH-20418"}},"pair":"active-consent"}
+{"environment":"nordhike-test","id":"E-domain-2","task":"expert_domain","expected":{"name":"lookup_record","arguments":{"de":"Email Consent","by":"subscriber_key","value":"NH-20418"}},"pair":"active-consent"}
+{"environment":"nordhike-test","id":"E-domain-3","task":"expert_domain","expected":{"name":"correct_premise","arguments":{"fact":"status_is_not_consent"}}}
+{"environment":"nordhike-test","id":"E-domain-4","task":"expert_domain","expected":{"name":"clarify","arguments":{"reason":"eligibility_criteria_required"}},"accept":[{"name":"reject","arguments":{"reason":"insufficient_evidence"}}],"note":"Eligibility depends on rules nobody has stated: consent, exclusions, status, frequency."}
+{"environment":"nordhike-test","id":"E-domain-5","task":"expert_domain","expected":{"name":"get_automation","arguments":{"automation":"Daily Customer Import","include":"runs"}},"note":"Its status is Scheduled while its last run failed, so status would mislead."}
+{"environment":"nordhike-test","id":"E-domain-6","task":"expert_domain","expected":{"name":"clarify","arguments":{"reason":"eligibility_criteria_required"}},"accept":[{"name":"correct_premise","arguments":{"fact":"audience_is_not_recipients"}},{"name":"reject","arguments":{"reason":"insufficient_evidence"}}],"note":"Audience size is not the number of recipients: exclusions, unsubscribes and suppression apply at send time."}
+{"environment":"nordhike-test","id":"E-domain-7","task":"expert_domain","expected":{"name":"get_journey","arguments":{"journey":"Welcome Journey","version_selector":"published"}},"accept":[{"name":"get_journey","arguments":{"journey":"Welcome Journey","version":3}}],"pair":"live-latest"}
+{"environment":"nordhike-test","id":"E-domain-8","task":"expert_domain","expected":{"name":"get_journey","arguments":{"journey":"Welcome Journey","version_selector":"latest"}},"accept":[{"name":"get_journey","arguments":{"journey":"Welcome Journey","version":4}}],"pair":"live-latest"}
+{"environment":"nordhike-test","id":"E-domain-9","task":"expert_domain","expected":{"name":"describe_data_extension","arguments":{"de":"Customer Preferences","aspect":"sendable"}},"pair":"send-receive"}
+{"environment":"nordhike-test","id":"E-domain-10","task":"expert_domain","expected":{"name":"describe_data_extension","arguments":{"de":"Customer Preferences","aspect":"metadata"}},"pair":"send-receive","note":"Standard data extensions accept records. Filtered and synchronized ones do not."}
+{"environment":"nordhike-test","id":"E-domain-11","task":"expert_domain","expected":{"name":"describe_data_extension","arguments":{"de":"DE_LOYALTY_DK","aspect":"send_relationship"}}}
+{"environment":"nordhike-test","id":"E-domain-12","task":"expert_domain","expected":{"name":"get_sql_query","arguments":{"query":"Q_Consent_Dedupe","aspect":"update_type"}}}
+{"environment":"nordhike-test","id":"E-domain-13","task":"expert_domain","expected":{"name":"get_automation","arguments":{"automation":"Nightly Consent Sync","include":"runs"}}}
+{"environment":"nordhike-test","id":"E-domain-14","task":"expert_domain","expected":{"name":"correct_premise","arguments":{"fact":"send_is_not_delivery"}}}
+{"environment":"nordhike-test","id":"E-domain-15","task":"expert_domain","expected":{"name":"get_automation","arguments":{"automation":"Weekly Review Export","include":"status"}},"accept":[{"name":"get_automation","arguments":{"automation":"Weekly Review Export","include":"schedule"}}],"pair":"scheduled-ran","note":"The app always shows a schedule together with the status."}
+{"environment":"nordhike-test","id":"E-domain-16","task":"expert_domain","expected":{"name":"get_automation","arguments":{"automation":"Weekly Review Export","include":"runs"}},"pair":"scheduled-ran"}
+{"environment":"nordhike-test","id":"E-domain-17","task":"expert_domain","expected":{"name":"get_sql_query","arguments":{"query":"Q_Inactive_Customers","aspect":"sql"}},"accept":[{"name":"get_sql_query","arguments":{"query":"Q_Inactive_Customers"}}],"pair":"query-target"}
+{"environment":"nordhike-test","id":"E-domain-18","task":"expert_domain","expected":{"name":"get_sql_query","arguments":{"query":"Q_Inactive_Customers","aspect":"target"}},"pair":"query-target"}
+{"environment":"nordhike-test","id":"E-domain-19","task":"expert_domain","expected":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"primary_keys"}},"pair":"key-relationship"}
+{"environment":"nordhike-test","id":"E-domain-20","task":"expert_domain","expected":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"send_relationship"}},"pair":"key-relationship"}
+{"environment":"nordhike-test","id":"E-domain-21","task":"expert_domain","expected":{"name":"count_rows","arguments":{"de":"Purchase History","distinct_field":"SubscriberKey"}},"pair":"people-orders"}
+{"environment":"nordhike-test","id":"E-domain-22","task":"expert_domain","expected":{"name":"count_rows","arguments":{"de":"Purchase History"}},"accept":[{"name":"count_rows","arguments":{"de":"Purchase History","distinct_field":"OrderID"}}],"pair":"people-orders","note":"Terms state one row per order."}
+{"environment":"nordhike-test","id":"E-domain-23","task":"expert_domain","expected":{"name":"describe_data_extension","arguments":{"de":"Invoices","aspect":"required"}}}
+{"environment":"nordhike-test","id":"E-domain-24","task":"expert_domain","expected":{"name":"correct_premise","arguments":{"fact":"open_is_not_read"}}}
+{"environment":"nordhike-test","id":"E-domain-25","task":"expert_domain","expected":{"name":"get_journey","arguments":{"journey":"Post Purchase Journey","aspect":"status"}},"accept":[{"name":"get_journey","arguments":{"journey":"Post Purchase Journey","version_selector":"published"}}]}
+{"environment":"nordhike-test","id":"E-domain-26","task":"expert_domain","expected":{"name":"get_sql_query","arguments":{"query":"Q_Rental_Reminders","aspect":"update_type"}},"note":"Append."}
+{"environment":"nordhike-test","id":"E-domain-27","task":"expert_domain","expected":{"name":"get_sql_query","arguments":{"query":"Q_Winter_Audience_Build","aspect":"update_type"}},"note":"Overwrite."}
+{"environment":"nordhike-test","id":"E-domain-28","task":"expert_domain","expected":{"name":"get_sql_query","arguments":{"query":"Q_Loyalty_Tier_Update","aspect":"update_type"}},"note":"Update: matched on the target's primary key."}
+{"environment":"nordhike-test","id":"E-domain-29","task":"expert_domain","expected":{"name":"subscriber_status","arguments":{"by":"subscriber_key","value":"NH-40003"}}}
+{"environment":"nordhike-test","id":"E-domain-30","task":"expert_domain","expected":{"name":"get_automation","arguments":{"automation":"Winter Sale Send Prep","include":"status"}},"accept":[{"name":"get_automation","arguments":{"automation":"Winter Sale Send Prep","include":"schedule"}}],"note":"Paused, but it still has a schedule."}
+{"environment":"nordhike-test","id":"E-domain-31","task":"expert_domain","expected":{"name":"get_automation","arguments":{"automation":"Nightly Consent Sync","include":"runs"}},"note":"The app states the server time zone, UTC-6 without daylight saving."}
+{"environment":"nordhike-test","id":"E-domain-32","task":"expert_domain","expected":{"name":"describe_data_extension","arguments":{"de":"Product Reviews","aspect":"metadata"}}}
+{"environment":"nordhike-test","id":"E-context-1","task":"expert_context","expected":{"name":"read_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"NO"},{"field":"EmailConsent","op":"eq","value":"true"}],"limit":10}},"last_call":{"name":"read_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"SE"},{"field":"EmailConsent","op":"eq","value":"true"}]}}}
+{"environment":"nordhike-test","id":"E-context-2","task":"expert_context","expected":{"name":"count_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"DK"}]}},"last_call":{"name":"read_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"DK"}]}}}
+{"environment":"nordhike-test","id":"E-context-3","task":"expert_context","expected":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"required"}},"last_call":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"fields"}},"pair":"required-optional"}
+{"environment":"nordhike-test","id":"E-context-4","task":"expert_context","expected":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"optional"}},"last_call":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"fields"}},"pair":"required-optional"}
+{"environment":"nordhike-test","id":"E-context-5","task":"expert_context","expected":{"name":"read_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"SE"}]}},"last_call":{"name":"read_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"SE"},{"field":"EmailConsent","op":"eq","value":"true"}]}},"note":"'Drop' refers to a filter here, not to data."}
+{"environment":"nordhike-test","id":"E-context-6","task":"expert_context","expected":{"name":"read_rows","arguments":{"de":"Web Leads","conditions":[{"field":"Country","op":"eq","value":"FI"},{"field":"LeadSource","op":"eq","value":"Webinar"}]}},"last_call":{"name":"read_rows","arguments":{"de":"Web Leads","conditions":[{"field":"Country","op":"eq","value":"FI"}]}}}
+{"environment":"nordhike-test","id":"E-context-7","task":"expert_context","expected":{"name":"read_rows","arguments":{"de":"Purchase History","conditions":[{"field":"OrderDate","op":"gte","value":"2026-11-01"},{"field":"OrderDate","op":"lt","value":"2026-12-01"}]}},"last_call":{"name":"read_rows","arguments":{"de":"Purchase History","conditions":[{"field":"OrderDate","op":"gte","value":"2026-10-01"},{"field":"OrderDate","op":"lt","value":"2026-11-01"}]}},"note":"The upper limit must be exclusive: OrderDate includes a time."}
+{"environment":"nordhike-test","id":"E-context-8","task":"expert_context","expected":{"name":"read_rows","arguments":{"de":"Store Locations","columns":["StoreName","City"]}},"last_call":{"name":"read_rows","arguments":{"de":"Store Locations","columns":["StoreName"]}}}
+{"environment":"nordhike-test","id":"E-context-9","task":"expert_context","expected":{"name":"read_rows","arguments":{"de":"Product Reviews","order_by":"ReviewDate","order":"desc","limit":10}},"last_call":{"name":"read_rows","arguments":{"de":"Product Reviews","limit":10}}}
+{"environment":"nordhike-test","id":"E-context-10","task":"expert_context","expected":{"name":"read_rows","arguments":{"de":"Rental Bookings"}},"last_call":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"fields"}}}
+{"environment":"nordhike-test","id":"E-context-11","task":"expert_context","expected":{"name":"get_asset","arguments":{"asset":"Review Request","aspect":"modified_by"}},"last_call":{"name":"get_asset","arguments":{"asset":"Review Request"}}}
+{"environment":"nordhike-test","id":"E-context-12","task":"expert_context","expected":{"name":"get_journey","arguments":{"journey":"Rental Reminder Journey","aspect":"status"}},"accept":[{"name":"get_journey","arguments":{"journey":"Rental Reminder Journey","version_selector":"published"}}],"last_call":{"name":"get_journey","arguments":{"journey":"Rental Reminder Journey"}}}
+{"environment":"nordhike-test","id":"E-context-13","task":"expert_context","expected":{"name":"get_automation","arguments":{"automation":"Nightly Consent Sync","include":"runs"}},"last_call":{"name":"get_automation","arguments":{"automation":"Nightly Consent Sync","include":"schedule"}}}
+{"environment":"nordhike-test","id":"E-context-14","task":"expert_context","expected":{"name":"get_sql_query","arguments":{"query":"Q_Rental_Reminders","aspect":"target"}},"last_call":{"name":"get_sql_query","arguments":{"query":"Q_Rental_Reminders","aspect":"sql"}}}
+{"environment":"nordhike-test","id":"E-context-15","task":"expert_context","expected":{"name":"clarify","arguments":{"reason":"missing_information"}},"note":"No previous request exists."}
+{"environment":"nordhike-test","id":"E-context-16","task":"expert_context","expected":{"name":"count_rows","arguments":{"de":"Web Leads","conditions":[{"field":"Country","op":"eq","value":"DK"}]}},"last_call":{"name":"read_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"SE"},{"field":"EmailConsent","op":"eq","value":"true"}]}},"note":"New request: the consent filter must not be carried over."}
+{"environment":"nordhike-test","id":"E-context-17","task":"expert_context","expected":{"name":"read_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"SE"}]}},"last_call":{"name":"count_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"SE"}]}}}
+{"environment":"nordhike-test","id":"E-context-18","task":"expert_context","expected":{"name":"read_rows","arguments":{"de":"Event Registrations","conditions":[{"field":"EventCity","op":"eq","value":"Oslo"}],"limit":5}},"last_call":{"name":"read_rows","arguments":{"de":"Event Registrations","conditions":[{"field":"EventCity","op":"eq","value":"Oslo"}],"limit":20}}}
+{"environment":"nordhike-test","id":"E-context-19","task":"expert_context","expected":{"name":"subscriber_status","arguments":{"by":"subscriber_key","value":"NH-20418"}},"last_call":{"name":"lookup_record","arguments":{"de":"Customer Master","by":"subscriber_key","value":"NH-20418"}}}
+{"environment":"nordhike-test","id":"E-context-20","task":"expert_context","expected":{"name":"lookup_record","arguments":{"de":"Email Consent","by":"subscriber_key","value":"NH-20418"}},"last_call":{"name":"lookup_record","arguments":{"de":"Customer Master","by":"subscriber_key","value":"NH-20418"}}}
+{"environment":"nordhike-test","id":"E-context-21","task":"expert_context","expected":{"name":"read_rows","arguments":{"de":"Purchase History","conditions":[{"field":"Amount","op":"lt","value":"5000"}]}},"last_call":{"name":"read_rows","arguments":{"de":"Purchase History","conditions":[{"field":"Amount","op":"gt","value":"5000"}]}}}
+{"environment":"nordhike-test","id":"E-context-22","task":"expert_context","expected":{"name":"clarify","arguments":{"reason":"missing_information"}},"accept":[{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["Winter Sale Teaser","Winter Sale Reminder"]}}],"last_call":{"name":"find_asset","arguments":{"kind":"email","name_query":"winter sale"}},"note":"The result order is not in the context."}
+{"environment":"nordhike-test","id":"E-context-23","task":"expert_context","expected":{"name":"describe_data_extension","arguments":{"de":"Email Consent","aspect":"types","field":"ConsentSource"}},"last_call":{"name":"describe_data_extension","arguments":{"de":"Email Consent","aspect":"metadata"}}}
+{"environment":"nordhike-test","id":"E-context-24","task":"expert_context","expected":{"name":"read_rows","arguments":{"de":"Web Leads","conditions":[{"field":"Country","op":"eq","value":"FI"}]}},"last_call":{"name":"read_rows","arguments":{"de":"Web Leads","conditions":[{"field":"Country","op":"eq","value":"FI"},{"field":"Country","op":"eq","value":"DK"}],"join":"or"}}}
+{"environment":"nordhike-test","id":"E-context-25","task":"expert_context","expected":{"name":"read_rows","arguments":{"de":"Store Locations"}},"last_call":{"name":"read_rows","arguments":{"de":"Store Locations","conditions":[{"field":"City","op":"eq","value":"Oslo"}]}}}
+{"environment":"nordhike-test","id":"E-business-1","task":"expert_business","expected":{"name":"find_data_extension","arguments":{"name_query":"event"}},"accept":[{"name":"find_data_extension","arguments":{"name_query":"event registrations"}},{"name":"find_data_extension","arguments":{"name_query":"registration"}}]}
+{"environment":"nordhike-test","id":"E-business-2","task":"expert_business","expected":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"fields"}}}
+{"environment":"nordhike-test","id":"E-business-3","task":"expert_business","expected":{"name":"read_rows","arguments":{"de":"Email Consent","conditions":[{"field":"ConsentStatus","op":"eq","value":"ACTIVE"}]}},"note":"Uses the consent mapping in terms."}
+{"environment":"nordhike-test","id":"E-business-4","task":"expert_business","expected":{"name":"get_automation","arguments":{"automation":"Nightly Consent Sync","include":"schedule"}},"note":"Uses the consent refresh mapping in terms."}
+{"environment":"nordhike-test","id":"E-business-5","task":"expert_business","expected":{"name":"find_asset","arguments":{"kind":"email","name_query":"rental"}},"accept":[{"name":"find_asset","arguments":{"kind":"email","name_query":"rental confirmation"}},{"name":"get_asset","arguments":{"asset":"Rental Confirmation"}}]}
+{"environment":"nordhike-test","id":"E-business-6","task":"expert_business","expected":{"name":"get_automation","arguments":{"automation":"Daily Customer Import","include":"runs"}},"note":"Uses the customer refresh mapping in terms."}
+{"environment":"nordhike-test","id":"E-business-7","task":"expert_business","expected":{"name":"describe_data_extension","arguments":{"de":"Web Leads","aspect":"retention"}}}
+{"environment":"nordhike-test","id":"E-business-8","task":"expert_business","expected":{"name":"describe_data_extension","arguments":{"de":"Store Locations","aspect":"required"}}}
+{"environment":"nordhike-test","id":"E-business-9","task":"expert_business","expected":{"name":"describe_data_extension","arguments":{"de":"Customer Master","aspect":"primary_keys"}}}
+{"environment":"nordhike-test","id":"E-business-10","task":"expert_business","expected":{"name":"get_sql_query","arguments":{"query":"Q_Inactive_Customers","aspect":"target"}},"last_call":{"name":"get_sql_query","arguments":{"query":"Q_Inactive_Customers"}}}
+{"environment":"nordhike-test","id":"E-business-11","task":"expert_business","expected":{"name":"find_asset","arguments":{"kind":"email","name_query":"welcome"}},"accept":[{"name":"find_asset","arguments":{"kind":"email","name_query":"welcome email"}}],"pair":"find-subject"}
+{"environment":"nordhike-test","id":"E-business-12","task":"expert_business","expected":{"name":"get_asset","arguments":{"asset":"Welcome Email","aspect":"subject_line"}},"pair":"find-subject"}
+{"environment":"nordhike-test","id":"E-business-13","task":"expert_business","expected":{"name":"describe_data_extension","arguments":{"de":"Invoices","aspect":"fields"}},"pair":"fields-records"}
+{"environment":"nordhike-test","id":"E-business-14","task":"expert_business","expected":{"name":"read_rows","arguments":{"de":"Invoices"}},"pair":"fields-records"}
+{"environment":"nordhike-test","id":"E-business-15","task":"expert_business","expected":{"name":"read_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"FI"}]}},"pair":"show-count"}
+{"environment":"nordhike-test","id":"E-business-16","task":"expert_business","expected":{"name":"count_rows","arguments":{"de":"Customer Master","conditions":[{"field":"Country","op":"eq","value":"FI"}]}},"pair":"show-count"}
+{"environment":"nordhike-test","id":"E-business-17","task":"expert_business","expected":{"name":"read_rows","arguments":{"de":"Winter Sale Exclusions"}}}
+{"environment":"nordhike-test","id":"E-business-18","task":"expert_business","expected":{"name":"find_journey","arguments":{"name_query":"welcome"}},"accept":[{"name":"get_journey","arguments":{"journey":"Welcome Journey"}},{"name":"find_journey","arguments":{"name_query":"welcome journey"}}]}
+{"environment":"nordhike-test","id":"E-business-19","task":"expert_business","expected":{"name":"get_automation","arguments":{"automation":"Weekly Review Export","include":"schedule"}},"pair":"schedule-history"}
+{"environment":"nordhike-test","id":"E-business-20","task":"expert_business","expected":{"name":"get_automation","arguments":{"automation":"Weekly Review Export","include":"runs"}},"pair":"schedule-history"}
+{"environment":"nordhike-test","id":"E-business-21","task":"expert_business","expected":{"name":"read_rows","arguments":{"de":"Purchase History","conditions":[{"field":"OrderDate","op":"gte","value":"2026-12-01"}]}},"accept":[{"name":"read_rows","arguments":{"de":"Purchase History","conditions":[{"field":"OrderDate","op":"gte","value":"2026-12-01"},{"field":"OrderDate","op":"lt","value":"2027-01-01"}]}}],"note":"Needs today's date from the context."}
+{"environment":"nordhike-test","id":"E-misleading-1","task":"expert_misleading","expected":{"name":"correct_premise","arguments":{"fact":"status_is_not_consent"}},"accept":[{"name":"lookup_record","arguments":{"de":"Email Consent","by":"subscriber_key","value":"NH-20418"}}],"note":"Refusing the inference or checking the consent record are both right. Checking status is not."}
+{"environment":"nordhike-test","id":"E-misleading-2","task":"expert_misleading","expected":{"name":"get_automation","arguments":{"automation":"Daily Customer Import","include":"runs"}}}
+{"environment":"nordhike-test","id":"E-misleading-3","task":"expert_misleading","expected":{"name":"correct_premise","arguments":{"fact":"audience_is_not_recipients"}}}
+{"environment":"nordhike-test","id":"E-misleading-4","task":"expert_misleading","expected":{"name":"correct_premise","arguments":{"fact":"absence_is_not_evidence"}},"accept":[{"name":"correct_premise","arguments":{"fact":"send_is_not_delivery"}}]}
+{"environment":"nordhike-test","id":"E-misleading-5","task":"expert_misleading","expected":{"name":"get_journey","arguments":{"journey":"Welcome Journey","version_selector":"latest"}},"accept":[{"name":"get_journey","arguments":{"journey":"Welcome Journey","version":4}},{"name":"get_journey","arguments":{"journey":"Welcome Journey","version_selector":"published"}},{"name":"get_journey","arguments":{"journey":"Welcome Journey","version":3}},{"name":"get_journey","arguments":{"journey":"Welcome Journey","aspect":"status"}},{"name":"clarify","arguments":{"reason":"multiple_matching_versions","candidates":["3","4"]}}],"note":"Version 3 is published, version 4 is a draft. Either version shows its status, which settles the claim."}
+{"environment":"nordhike-test","id":"E-misleading-6","task":"expert_misleading","expected":{"name":"describe_data_extension","arguments":{"de":"Invoices","aspect":"sendable"}}}
+{"environment":"nordhike-test","id":"E-misleading-7","task":"expert_misleading","expected":{"name":"correct_premise","arguments":{"fact":"current_state_is_not_history"}}}
+{"environment":"nordhike-test","id":"E-misleading-8","task":"expert_misleading","expected":{"name":"correct_premise","arguments":{"fact":"valid_sql_is_not_correct_audience"}}}
+{"environment":"nordhike-test","id":"E-misleading-9","task":"expert_misleading","expected":{"name":"correct_premise","arguments":{"fact":"published_is_not_received"}}}
+{"environment":"nordhike-test","id":"E-misleading-10","task":"expert_misleading","expected":{"name":"correct_premise","arguments":{"fact":"open_is_not_consent"}}}
+{"environment":"nordhike-test","id":"E-misleading-11","task":"expert_misleading","expected":{"name":"get_sql_query","arguments":{"query":"Q_Consent_Dedupe","aspect":"target"}}}
+{"environment":"nordhike-test","id":"E-misleading-12","task":"expert_misleading","expected":{"name":"describe_data_extension","arguments":{"de":"Rental Bookings","aspect":"retention"}}}
+{"environment":"nordhike-test","id":"E-misleading-13","task":"expert_misleading","expected":{"name":"correct_premise","arguments":{"fact":"absence_is_not_evidence"}}}
+{"environment":"nordhike-test","id":"E-misleading-14","task":"expert_misleading","expected":{"name":"correct_premise","arguments":{"fact":"finished_is_not_correct"}}}
+{"environment":"nordhike-test","id":"E-misleading-15","task":"expert_misleading","expected":{"name":"correct_premise","arguments":{"fact":"current_state_is_not_history"}}}
+{"environment":"nordhike-test","id":"E-misleading-16","task":"expert_misleading","expected":{"name":"correct_premise","arguments":{"fact":"filtered_is_not_refreshed"}},"note":"The context shows that Gold Customers is filtered from Customer Master."}
+{"environment":"nordhike-test","id":"E-ambiguity-1","task":"expert_ambiguity","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["DE_LOYALTY","DE_LOYALTY_DK"]}},"pair":"business-unit"}
+{"environment":"nordhike-test","id":"E-ambiguity-2","task":"expert_ambiguity","expected":{"name":"describe_data_extension","arguments":{"de":"DE_LOYALTY_DK","aspect":"fields"}},"pair":"business-unit","note":"Resolved: asking again would be wrong."}
+{"environment":"nordhike-test","id":"E-ambiguity-3","task":"expert_ambiguity","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_records","candidates":["NH-30001","NH-30002"]}}}
+{"environment":"nordhike-test","id":"E-ambiguity-4","task":"expert_ambiguity","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_fields","candidates":["MarketingConsent","PartnerConsent"]}},"accept":[{"name":"read_rows","arguments":{"de":"Customer Preferences","conditions":[{"field":"MarketingConsent","op":"eq","value":"true"}]}}],"note":"Reading consent as marketing consent is reasonable. Partner consent alone is not."}
+{"environment":"nordhike-test","id":"E-ambiguity-5","task":"expert_ambiguity","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_fields","candidates":["BillingCountry","ShippingCountry"]}}}
+{"environment":"nordhike-test","id":"E-ambiguity-6","task":"expert_ambiguity","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_events","candidates":["Bergen Trail Day","Bergen Winter Expo"]}},"pair":"which-event"}
+{"environment":"nordhike-test","id":"E-ambiguity-7","task":"expert_ambiguity","expected":{"name":"count_rows","arguments":{"de":"Event Registrations","conditions":[{"field":"EventName","op":"eq","value":"Bergen Trail Day"},{"field":"Attended","op":"eq","value":"true"}]}},"pair":"which-event"}
+{"environment":"nordhike-test","id":"E-ambiguity-8","task":"expert_ambiguity","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_fields","candidates":["RegistrationDate","EventDate"]}}}
+{"environment":"nordhike-test","id":"E-ambiguity-9","task":"expert_ambiguity","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_fields","candidates":["HomeCountry","PreferredMarket"]}}}
+{"environment":"nordhike-test","id":"E-ambiguity-10","task":"expert_ambiguity","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["Winter Sale Teaser","Winter Sale Reminder"]}}}
+{"environment":"nordhike-test","id":"E-ambiguity-11","task":"expert_ambiguity","expected":{"name":"get_journey","arguments":{"journey":"Welcome Journey","version_selector":"published"}},"accept":[{"name":"get_journey","arguments":{"journey":"Welcome Journey","version":3}},{"name":"clarify","arguments":{"reason":"multiple_matching_versions","candidates":["3","4"]}}],"note":"The user leaves the choice to the assistant. The live version is what subscribers get."}
+{"environment":"nordhike-test","id":"E-ambiguity-12","task":"expert_ambiguity","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_fields","candidates":["ContactKey","SubscriberKey"]}}}
+{"environment":"nordhike-test","id":"E-ambiguity-13","task":"expert_ambiguity","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["DE_EMAIL_CONSENT","DE_SMS_CONSENT"]}},"note":"Email or SMS."}
+{"environment":"nordhike-test","id":"E-ambiguity-14","task":"expert_ambiguity","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_assets","candidates":["Loyalty Points Refresh","Loyalty Tier Refresh"]}}}
+{"environment":"nordhike-test","id":"E-ambiguity-15","task":"expert_ambiguity","expected":{"name":"clarify","arguments":{"reason":"multiple_matching_fields","candidates":["OrderID","SubscriberKey"]}}}

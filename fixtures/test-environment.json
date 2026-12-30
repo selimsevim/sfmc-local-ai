@@ -1,0 +1,1323 @@
+{
+ "name": "nordhike-test",
+ "now": "2026-12-28T04:00:00-06:00",
+ "assets": [
+  {
+   "kind": "data_extension",
+   "name": "Customer Master",
+   "key": "DE_CUSTOMER_MASTER",
+   "id": "8946a5da-6aca-7c71-0d5f-5abf1bc948f0",
+   "folder": "Master Data",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "sendableField": "SubscriberKey",
+   "fields": [
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "EmailAddress",
+     "type": "EmailAddress",
+     "required": true
+    },
+    {
+     "name": "FirstName",
+     "type": "Text",
+     "length": 80
+    },
+    {
+     "name": "LastName",
+     "type": "Text",
+     "length": 80
+    },
+    {
+     "name": "Country",
+     "type": "Text",
+     "length": 2,
+     "values": [
+      "SE",
+      "NO",
+      "DK",
+      "FI",
+      "DE"
+     ]
+    },
+    {
+     "name": "EmailConsent",
+     "type": "Boolean"
+    },
+    {
+     "name": "LoyaltyTier",
+     "type": "Text",
+     "length": 20,
+     "values": [
+      "Bronze",
+      "Silver",
+      "Gold"
+     ]
+    },
+    {
+     "name": "CreatedDate",
+     "type": "Date"
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Customer Master_OLD",
+   "key": "DE_CUSTOMER_MASTER_OLD",
+   "id": "5b2c683d-ccc2-8988-0a56-6ef80649bf6c",
+   "folder": "Archive",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "sendableField": "SubscriberKey",
+   "fields": [
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "EmailAddress",
+     "type": "EmailAddress"
+    },
+    {
+     "name": "Country",
+     "type": "Text",
+     "length": 50
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Customer Preferences",
+   "key": "DE_PREFERENCES",
+   "id": "4754717d-0172-2b8a-2f64-c139feafcc86",
+   "folder": "Master Data",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "sendableField": "SubscriberKey",
+   "fields": [
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "HomeCountry",
+     "type": "Text",
+     "length": 2,
+     "values": [
+      "SE",
+      "NO",
+      "DK",
+      "FI",
+      "DE"
+     ]
+    },
+    {
+     "name": "PreferredMarket",
+     "type": "Text",
+     "length": 2,
+     "values": [
+      "SE",
+      "NO",
+      "DK",
+      "FI",
+      "DE"
+     ]
+    },
+    {
+     "name": "MarketingConsent",
+     "type": "Boolean"
+    },
+    {
+     "name": "PartnerConsent",
+     "type": "Boolean"
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Newsletter Subscribers Sweden",
+   "key": "DE_NEWS_SWE",
+   "id": "6cd2f4af-8690-3827-3e0c-0729b9c30627",
+   "folder": "Newsletter",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "sendableField": "SubscriberKey",
+   "fields": [
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "EmailAddress",
+     "type": "EmailAddress",
+     "required": true
+    },
+    {
+     "name": "SignupDate",
+     "type": "Date"
+    },
+    {
+     "name": "Source",
+     "type": "Text",
+     "length": 50
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Newsletter Subscribers Germany",
+   "key": "DE_NEWS_GER",
+   "id": "0a1de602-c2b8-e736-4d81-2f13781bfe78",
+   "folder": "Newsletter",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "sendableField": "SubscriberKey",
+   "fields": [
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "EmailAddress",
+     "type": "EmailAddress",
+     "required": true
+    },
+    {
+     "name": "SignupDate",
+     "type": "Date"
+    },
+    {
+     "name": "Source",
+     "type": "Text",
+     "length": 50
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Purchase History",
+   "key": "DE_PURCHASES",
+   "id": "f7796d77-fbd1-6d76-406e-c45bb4dca9ce",
+   "folder": "Commerce",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "sendableField": "SubscriberKey",
+   "fields": [
+    {
+     "name": "OrderID",
+     "type": "Text",
+     "length": 30,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "required": true
+    },
+    {
+     "name": "OrderDate",
+     "type": "Date",
+     "required": true
+    },
+    {
+     "name": "OrderStatus",
+     "type": "Text",
+     "length": 20,
+     "values": [
+      "OPEN",
+      "SHIPPED",
+      "RETURNED"
+     ]
+    },
+    {
+     "name": "Amount",
+     "type": "Decimal",
+     "length": 18
+    },
+    {
+     "name": "StoreCountry",
+     "type": "Text",
+     "length": 2,
+     "values": [
+      "SE",
+      "NO",
+      "DK",
+      "FI",
+      "DE"
+     ]
+    },
+    {
+     "name": "ShippingCountry",
+     "type": "Text",
+     "length": 2,
+     "values": [
+      "SE",
+      "NO",
+      "DK",
+      "FI",
+      "DE"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Invoices",
+   "key": "DE_INVOICES",
+   "id": "478fe045-8642-ab43-7246-067ab9a19fc7",
+   "folder": "Commerce",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "fields": [
+    {
+     "name": "InvoiceID",
+     "type": "Text",
+     "length": 30,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "required": true
+    },
+    {
+     "name": "EmailAddress",
+     "type": "EmailAddress"
+    },
+    {
+     "name": "InvoiceDate",
+     "type": "Date",
+     "required": true
+    },
+    {
+     "name": "Currency",
+     "type": "Text",
+     "length": 3,
+     "required": true,
+     "default": "SEK",
+     "values": [
+      "SEK",
+      "NOK",
+      "EUR"
+     ]
+    },
+    {
+     "name": "Total",
+     "type": "Decimal",
+     "length": 18,
+     "required": true
+    },
+    {
+     "name": "BillingCountry",
+     "type": "Text",
+     "length": 2,
+     "values": [
+      "SE",
+      "NO",
+      "DK",
+      "FI",
+      "DE"
+     ]
+    },
+    {
+     "name": "ShippingCountry",
+     "type": "Text",
+     "length": 2,
+     "values": [
+      "SE",
+      "NO",
+      "DK",
+      "FI",
+      "DE"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Event Registrations",
+   "key": "DE_EVENT_REG",
+   "id": "d50cc7a7-07fc-979a-7b2c-9c437f6e35e2",
+   "folder": "Events",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "sendableField": "SubscriberKey",
+   "fields": [
+    {
+     "name": "RegistrationID",
+     "type": "Text",
+     "length": 30,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "required": true
+    },
+    {
+     "name": "EmailAddress",
+     "type": "EmailAddress"
+    },
+    {
+     "name": "EventName",
+     "type": "Text",
+     "length": 80,
+     "required": true,
+     "values": [
+      "Bergen Trail Day",
+      "Bergen Winter Expo",
+      "Oslo Ski Fest"
+     ]
+    },
+    {
+     "name": "EventCity",
+     "type": "Text",
+     "length": 60,
+     "values": [
+      "Bergen",
+      "Oslo"
+     ]
+    },
+    {
+     "name": "RegistrationDate",
+     "type": "Date"
+    },
+    {
+     "name": "EventDate",
+     "type": "Date",
+     "required": true
+    },
+    {
+     "name": "Attended",
+     "type": "Boolean"
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Email Consent",
+   "key": "DE_EMAIL_CONSENT",
+   "id": "dc7e5388-9724-fc12-6ef0-a95528e5f238",
+   "folder": "Consent",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "sendableField": "SubscriberKey",
+   "fields": [
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "ConsentStatus",
+     "type": "Text",
+     "length": 20,
+     "required": true,
+     "values": [
+      "ACTIVE",
+      "PENDING",
+      "WITHDRAWN"
+     ]
+    },
+    {
+     "name": "ConsentDate",
+     "type": "Date"
+    },
+    {
+     "name": "ConsentSource",
+     "type": "Text",
+     "length": 50
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "SMS Consent",
+   "key": "DE_SMS_CONSENT",
+   "id": "47129186-2d78-83ac-984b-a2411a19ef12",
+   "folder": "Consent",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "sendableField": "SubscriberKey",
+   "fields": [
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "SmsStatus",
+     "type": "Text",
+     "length": 20,
+     "required": true,
+     "values": [
+      "OPTED_IN",
+      "OPTED_OUT"
+     ]
+    },
+    {
+     "name": "ConsentDate",
+     "type": "Date"
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Product Reviews",
+   "key": "DE_REVIEWS",
+   "id": "180929bc-666c-63cc-bde8-d8083a5872c0",
+   "folder": "Commerce",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "shared": true,
+   "sendableField": "SubscriberKey",
+   "fields": [
+    {
+     "name": "ReviewID",
+     "type": "Text",
+     "length": 30,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50
+    },
+    {
+     "name": "ProductSKU",
+     "type": "Text",
+     "length": 20,
+     "required": true,
+     "values": [
+      "TENT-204",
+      "BOOT-118",
+      "PACK-330"
+     ]
+    },
+    {
+     "name": "Rating",
+     "type": "Number",
+     "required": true,
+     "values": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "name": "ReviewDate",
+     "type": "Date"
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Store Locations",
+   "key": "DE_STORES",
+   "id": "ffa010d6-a890-c79c-e26a-6bbe35f2b5b7",
+   "folder": "Master Data",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "fields": [
+    {
+     "name": "StoreID",
+     "type": "Text",
+     "length": 10,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "StoreName",
+     "type": "Text",
+     "length": 100,
+     "required": true
+    },
+    {
+     "name": "City",
+     "type": "Text",
+     "length": 60,
+     "values": [
+      "Gothenburg",
+      "Oslo",
+      "Bergen",
+      "Aarhus"
+     ]
+    },
+    {
+     "name": "Country",
+     "type": "Text",
+     "length": 2,
+     "values": [
+      "SE",
+      "NO",
+      "DK",
+      "FI",
+      "DE"
+     ]
+    },
+    {
+     "name": "OpeningDate",
+     "type": "Date"
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Winter Sale Audience",
+   "key": "DE_WINTER_AUD",
+   "id": "5fbc9a43-c7df-169c-c29b-2a909a05c5c0",
+   "folder": "Campaigns",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "sendableField": "SubscriberKey",
+   "fields": [
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "EmailAddress",
+     "type": "EmailAddress",
+     "required": true
+    },
+    {
+     "name": "Segment",
+     "type": "Text",
+     "length": 30
+    },
+    {
+     "name": "Wave",
+     "type": "Number",
+     "values": [
+      "1",
+      "2",
+      "3"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Winter Sale Exclusions",
+   "key": "DE_WINTER_EXCL",
+   "id": "644b8404-4bd1-3f6c-bf35-4799fdc8f90d",
+   "folder": "Campaigns",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "sendableField": "SubscriberKey",
+   "fields": [
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "ExclusionReason",
+     "type": "Text",
+     "length": 100
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Welcome Email",
+   "key": "DE_WELCOME_CONTENT",
+   "id": "2ca5db2c-e599-9605-adad-419df76a716b",
+   "folder": "Content Data",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "fields": [
+    {
+     "name": "Locale",
+     "type": "Text",
+     "length": 5,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "SubjectLine",
+     "type": "Text",
+     "length": 200,
+     "required": true
+    },
+    {
+     "name": "Headline",
+     "type": "Text",
+     "length": 200
+    },
+    {
+     "name": "CTAUrl",
+     "type": "Text",
+     "length": 500
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Web Leads",
+   "key": "DE_WEB_LEADS",
+   "id": "09889c39-7c51-97ec-5890-e41b2f6b7e40",
+   "folder": "Leads",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "sendableField": "EmailAddress",
+   "fields": [
+    {
+     "name": "LeadID",
+     "type": "Text",
+     "length": 30,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "EmailAddress",
+     "type": "EmailAddress",
+     "required": true
+    },
+    {
+     "name": "Country",
+     "type": "Text",
+     "length": 2,
+     "values": [
+      "SE",
+      "NO",
+      "DK",
+      "FI",
+      "DE"
+     ]
+    },
+    {
+     "name": "LeadSource",
+     "type": "Text",
+     "length": 50,
+     "values": [
+      "Webinar",
+      "Search",
+      "Partner"
+     ]
+    },
+    {
+     "name": "CreatedDate",
+     "type": "Date"
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Loyalty Members",
+   "key": "DE_LOYALTY",
+   "id": "59be6f6b-5e3f-f07c-8ee8-49282283916c",
+   "folder": "Master Data",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "sendableField": "SubscriberKey",
+   "fields": [
+    {
+     "name": "MemberID",
+     "type": "Text",
+     "length": 20,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "required": true
+    },
+    {
+     "name": "Tier",
+     "type": "Text",
+     "length": 20
+    },
+    {
+     "name": "PointsBalance",
+     "type": "Number"
+    },
+    {
+     "name": "JoinDate",
+     "type": "Date"
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Loyalty Members",
+   "key": "DE_LOYALTY_DK",
+   "id": "8403c94b-5458-bbdc-5f43-a3354e5979ea",
+   "folder": "Market DK",
+   "businessUnit": "Denmark",
+   "deType": "standard",
+   "sendableField": "SubscriberKey",
+   "fields": [
+    {
+     "name": "MemberID",
+     "type": "Text",
+     "length": 20,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "required": true
+    },
+    {
+     "name": "Tier",
+     "type": "Text",
+     "length": 20
+    },
+    {
+     "name": "PointsBalance",
+     "type": "Number"
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Rental Bookings",
+   "key": "DE_RENTALS",
+   "id": "039bc328-6475-20ba-319f-f44887b5caa9",
+   "folder": "Commerce",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "sendableField": "SubscriberKey",
+   "fields": [
+    {
+     "name": "BookingID",
+     "type": "Text",
+     "length": 30,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "required": true
+    },
+    {
+     "name": "EmailAddress",
+     "type": "EmailAddress"
+    },
+    {
+     "name": "PickupDate",
+     "type": "Date",
+     "required": true
+    },
+    {
+     "name": "ReturnDate",
+     "type": "Date"
+    },
+    {
+     "name": "BookingStatus",
+     "type": "Text",
+     "length": 20,
+     "values": [
+      "CONFIRMED",
+      "CANCELLED",
+      "RETURNED"
+     ]
+    },
+    {
+     "name": "StoreCity",
+     "type": "Text",
+     "length": 60,
+     "values": [
+      "Gothenburg",
+      "Oslo",
+      "Bergen",
+      "Aarhus"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Gold Customers",
+   "key": "DE_GOLD_CUSTOMERS",
+   "id": "b0ba4f50-aead-d8ce-934d-51d27591f3b1",
+   "folder": "Segments",
+   "businessUnit": "Nordic",
+   "deType": "filtered",
+   "source": "Customer Master",
+   "sendableField": "SubscriberKey",
+   "fields": [
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "EmailAddress",
+     "type": "EmailAddress",
+     "required": true
+    },
+    {
+     "name": "LoyaltyTier",
+     "type": "Text",
+     "length": 20,
+     "values": [
+      "Bronze",
+      "Silver",
+      "Gold"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Identity Bridge",
+   "key": "DE_ID_BRIDGE",
+   "id": "b2dd4ca9-67b0-cc78-089b-1fd0defe4a18",
+   "folder": "Master Data",
+   "businessUnit": "Nordic",
+   "deType": "standard",
+   "fields": [
+    {
+     "name": "ContactKey",
+     "type": "Text",
+     "length": 50,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "SubscriberKey",
+     "type": "Text",
+     "length": 50,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "MobileNumber",
+     "type": "Phone"
+    }
+   ]
+  },
+  {
+   "kind": "data_extension",
+   "name": "Contacts - 2023-04-11T081522317",
+   "key": "7F2C41D0-SYNC",
+   "id": "114cc9b2-7bd5-3d7f-2c84-0b8d102cecc5",
+   "folder": "Synchronized",
+   "businessUnit": "Nordic",
+   "deType": "synchronized",
+   "fields": [
+    {
+     "name": "Id",
+     "type": "Text",
+     "length": 18,
+     "primaryKey": true,
+     "required": true
+    },
+    {
+     "name": "Email",
+     "type": "EmailAddress"
+    },
+    {
+     "name": "MailingCountry",
+     "type": "Text",
+     "length": 80
+    }
+   ]
+  },
+  {
+   "kind": "email",
+   "name": "Welcome Email",
+   "key": "email:Welcome Email",
+   "id": "379889",
+   "folder": "Welcome Series"
+  },
+  {
+   "kind": "email",
+   "name": "Winter Sale Teaser",
+   "key": "email:Winter Sale Teaser",
+   "id": "368750",
+   "folder": "Winter Sale 2026"
+  },
+  {
+   "kind": "email",
+   "name": "Winter Sale Reminder",
+   "key": "email:Winter Sale Reminder",
+   "id": "649719",
+   "folder": "Winter Sale 2026"
+  },
+  {
+   "kind": "email",
+   "name": "Rental Confirmation",
+   "key": "email:Rental Confirmation",
+   "id": "319732",
+   "folder": "Transactional"
+  },
+  {
+   "kind": "email",
+   "name": "Review Request",
+   "key": "email:Review Request",
+   "id": "738972",
+   "folder": "Transactional"
+  },
+  {
+   "kind": "content_block",
+   "name": "Footer Sweden",
+   "key": "content_block:Footer Sweden",
+   "id": "482698",
+   "folder": "Footers"
+  },
+  {
+   "kind": "content_block",
+   "name": "Footer Germany",
+   "key": "content_block:Footer Germany",
+   "id": "192168",
+   "folder": "Footers"
+  },
+  {
+   "kind": "content_block",
+   "name": "Header Logo",
+   "key": "content_block:Header Logo",
+   "id": "278535",
+   "folder": "Brand Blocks"
+  },
+  {
+   "kind": "content_block",
+   "name": "Loyalty Banner",
+   "key": "content_block:Loyalty Banner",
+   "id": "893549",
+   "folder": "Brand Blocks"
+  },
+  {
+   "kind": "template",
+   "name": "Base Template 2026",
+   "key": "template:Base Template 2026",
+   "id": "551765",
+   "folder": "Templates"
+  },
+  {
+   "kind": "template",
+   "name": "Transactional Template",
+   "key": "template:Transactional Template",
+   "id": "549198",
+   "folder": "Templates"
+  },
+  {
+   "kind": "automation",
+   "name": "Daily Customer Import",
+   "key": "automation:Daily Customer Import",
+   "id": "cbf7d3d8-52f3-726b-a497-b74243f94fb3",
+   "folder": "Imports",
+   "status": "Scheduled"
+  },
+  {
+   "kind": "automation",
+   "name": "Nightly Consent Sync",
+   "key": "automation:Nightly Consent Sync",
+   "id": "e5954636-9fad-6ffd-e5af-02776e57babd",
+   "folder": "Imports",
+   "status": "Scheduled"
+  },
+  {
+   "kind": "automation",
+   "name": "Winter Sale Send Prep",
+   "key": "automation:Winter Sale Send Prep",
+   "id": "6bd63274-9e27-acc0-3bd8-099eddd0f6f5",
+   "folder": "Campaigns",
+   "status": "Paused"
+  },
+  {
+   "kind": "automation",
+   "name": "Loyalty Points Refresh",
+   "key": "automation:Loyalty Points Refresh",
+   "id": "baab9e80-a6c2-f3f0-5f42-37b68b4f5ac3",
+   "folder": "Loyalty",
+   "status": "Scheduled"
+  },
+  {
+   "kind": "automation",
+   "name": "Loyalty Tier Refresh",
+   "key": "automation:Loyalty Tier Refresh",
+   "id": "81d82b0d-beb4-e0b0-a659-01ab2fa46ca0",
+   "folder": "Loyalty",
+   "status": "Scheduled"
+  },
+  {
+   "kind": "automation",
+   "name": "Weekly Review Export",
+   "key": "automation:Weekly Review Export",
+   "id": "0fc08432-66e2-5ed7-3d65-8365d3b047f3",
+   "folder": "Exports",
+   "status": "Scheduled"
+  },
+  {
+   "kind": "sql_query",
+   "name": "Q_Winter_Audience_Build",
+   "key": "sql_query:Q_Winter_Audience_Build",
+   "id": "ab947feb-821a-4b05-eb48-852ffb8d43f9",
+   "folder": "Campaigns"
+  },
+  {
+   "kind": "sql_query",
+   "name": "Q_Consent_Dedupe",
+   "key": "sql_query:Q_Consent_Dedupe",
+   "id": "b9a6c31c-e582-f18a-e178-e8485b2b7594",
+   "folder": "Consent"
+  },
+  {
+   "kind": "sql_query",
+   "name": "Q_Loyalty_Tier_Update",
+   "key": "sql_query:Q_Loyalty_Tier_Update",
+   "id": "c3fc4f6e-17eb-b11a-49df-a994d5833f5b",
+   "folder": "Loyalty"
+  },
+  {
+   "kind": "sql_query",
+   "name": "Q_Inactive_Customers",
+   "key": "sql_query:Q_Inactive_Customers",
+   "id": "4f4e687b-43df-5799-6f15-45f98ab8a8d9",
+   "folder": "Reporting"
+  },
+  {
+   "kind": "sql_query",
+   "name": "Q_Rental_Reminders",
+   "key": "sql_query:Q_Rental_Reminders",
+   "id": "7c28e025-b557-3428-3784-f66978c08c5f",
+   "folder": "Rentals"
+  },
+  {
+   "kind": "journey",
+   "name": "Welcome Journey",
+   "key": "journey:Welcome Journey",
+   "id": "15e6f9e2-b509-8e19-4223-a5fcba23e8cb",
+   "folder": "Lifecycle",
+   "versions": [
+    {
+     "version": 1,
+     "status": "Stopped"
+    },
+    {
+     "version": 2,
+     "status": "Stopped"
+    },
+    {
+     "version": 3,
+     "status": "Published"
+    },
+    {
+     "version": 4,
+     "status": "Draft"
+    }
+   ]
+  },
+  {
+   "kind": "journey",
+   "name": "Rental Reminder Journey",
+   "key": "journey:Rental Reminder Journey",
+   "id": "075e8da9-856e-0dec-7d2f-4b7c465d4ee5",
+   "folder": "Lifecycle",
+   "versions": [
+    {
+     "version": 1,
+     "status": "Stopped"
+    },
+    {
+     "version": 2,
+     "status": "Published"
+    }
+   ]
+  },
+  {
+   "kind": "journey",
+   "name": "Winter Sale Journey",
+   "key": "journey:Winter Sale Journey",
+   "id": "a122b293-814b-0295-6534-aad55b2147f6",
+   "folder": "Campaigns",
+   "versions": [
+    {
+     "version": 1,
+     "status": "Draft"
+    }
+   ]
+  },
+  {
+   "kind": "journey",
+   "name": "Post Purchase Journey",
+   "key": "journey:Post Purchase Journey",
+   "id": "dd4afa83-aad3-f259-dd3a-5eeee73e685d",
+   "folder": "Lifecycle",
+   "versions": [
+    {
+     "version": 4,
+     "status": "Stopped"
+    },
+    {
+     "version": 5,
+     "status": "Paused"
+    }
+   ]
+  },
+  {
+   "kind": "journey",
+   "name": "Loyalty Upgrade Journey",
+   "key": "journey:Loyalty Upgrade Journey",
+   "id": "8b247619-24d5-343f-bbb4-236dc3506bcf",
+   "folder": "Lifecycle",
+   "versions": [
+    {
+     "version": 1,
+     "status": "Stopped"
+    },
+    {
+     "version": 2,
+     "status": "Stopped"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "marketing email consent",
+   "meaning": "Email Consent, ConsentStatus eq ACTIVE"
+  },
+  {
+   "term": "consent refresh",
+   "meaning": "automation Nightly Consent Sync"
+  },
+  {
+   "term": "purchase order",
+   "meaning": "Purchase History has one row per order"
+  },
+  {
+   "term": "customer refresh",
+   "meaning": "automation Daily Customer Import"
+  }
+ ],
+ "folders": [
+  {
+   "tree": "data_extension",
+   "name": "Master Data",
+   "id": "485106"
+  },
+  {
+   "tree": "data_extension",
+   "name": "Archive",
+   "id": "703349"
+  },
+  {
+   "tree": "data_extension",
+   "name": "Newsletter",
+   "id": "510616"
+  },
+  {
+   "tree": "data_extension",
+   "name": "Commerce",
+   "id": "927656"
+  },
+  {
+   "tree": "data_extension",
+   "name": "Events",
+   "id": "306151"
+  },
+  {
+   "tree": "data_extension",
+   "name": "Consent",
+   "id": "820845"
+  },
+  {
+   "tree": "data_extension",
+   "name": "Campaigns",
+   "id": "249049"
+  },
+  {
+   "tree": "data_extension",
+   "name": "Content Data",
+   "id": "116464"
+  },
+  {
+   "tree": "data_extension",
+   "name": "Leads",
+   "id": "170164"
+  },
+  {
+   "tree": "data_extension",
+   "name": "Market DK",
+   "id": "809293"
+  },
+  {
+   "tree": "data_extension",
+   "name": "Segments",
+   "id": "237173"
+  },
+  {
+   "tree": "data_extension",
+   "name": "Synchronized",
+   "id": "976475"
+  },
+  {
+   "tree": "asset",
+   "name": "Welcome Series",
+   "id": "617625"
+  },
+  {
+   "tree": "asset",
+   "name": "Winter Sale 2026",
+   "id": "493941"
+  },
+  {
+   "tree": "asset",
+   "name": "Transactional",
+   "id": "144707"
+  },
+  {
+   "tree": "asset",
+   "name": "Footers",
+   "id": "276641"
+  },
+  {
+   "tree": "asset",
+   "name": "Brand Blocks",
+   "id": "160189"
+  },
+  {
+   "tree": "asset",
+   "name": "Templates",
+   "id": "702791"
+  }
+ ]
+}

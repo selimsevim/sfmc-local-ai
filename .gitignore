@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+.DS_Store
+__pycache__/
+# never publish: account data, sign-ins, feedback
+.local/
+# built or downloaded
+runs/
+*.gguf
+*.safetensors
+desktop/out*/
+desktop/stage*/
