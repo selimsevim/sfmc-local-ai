@@ -1,7 +1,7 @@
 # Builds the model runner (llama.cpp) for Windows: one file that needs nothing but Windows itself. The same version as build-runner.sh.
 $ErrorActionPreference = "Stop"
 $Commit = "fb64e154a6a6a0615c3520a5c24559a80794fd2d"
-$Out = Join-Path $PSScriptRoot "../runs/deploy/runner/win32-x64"; $Work = Join-Path ([IO.Path]::GetTempPath()) "sfmc-llama"
+$Out = Join-Path $PSScriptRoot "../runs/deploy/runner/win32-x64"; $Work = "$env:SystemDrive/sfmc-llama" # not in the user folder: the compiler writes this path into the file
 function Run { & $args[0] $args[1..($args.Length - 1)]; if ($LASTEXITCODE -ne 0) { throw "$($args[0]) failed" } }
 if (!(Test-Path "$Work/.git")) { Run git clone -q --filter=blob:none --no-checkout https://github.com/ggml-org/llama.cpp.git $Work }
 Run git -C $Work checkout -q $Commit

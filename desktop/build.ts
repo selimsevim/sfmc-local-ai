@@ -1,6 +1,7 @@
 // Puts the app together: node desktop/build.ts [--test] [--dir]
 //   --test  a build for the automatic tests: it may be pointed at the made-up account. Never give this one to anybody.
 //   --dir   only the app, without the .dmg
+//   --win   the Windows installer, also on a Mac. It cannot be started there: check it on Windows before anybody gets it.
 // Only the files named here get in. Nothing is taken from the local data folder, and the result is searched for names and paths of this computer.
 import { createHash } from "node:crypto";
 import { chmodSync, constants, cpSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -10,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { build as pack } from "electron-builder";
 import { build } from "esbuild";
 import { FEEDBACK_MAIL, LINKS } from "../app/chat/links.ts";
-const HERE = fileURLToPath(new URL("./", import.meta.url)), ROOT = join(HERE, ".."), test = process.argv.includes("--test"), STAGE = join(HERE, test ? "stage-dev" : "stage"), own = JSON.parse(readFileSync(join(HERE, "package.json"), "utf8"));
+const HERE = fileURLToPath(new URL("./", import.meta.url)), ROOT = join(HERE, ".."), test = process.argv.includes("--test"), windows = process.platform === "win32" || process.argv.includes("--win"), STAGE = join(HERE, test ? "stage-dev" : "stage"), own = JSON.parse(readFileSync(join(HERE, "package.json"), "utf8"));
 const need = (p: string, how: string) => { if (!existsSync(p)) throw new Error(`Missing: ${relative(ROOT, p)}. ${how}`); return p; }, put = (from: string, to: string) => { mkdirSync(join(STAGE, to, ".."), { recursive: true }); cpSync(from, join(STAGE, to), { dereference: true, mode: constants.COPYFILE_FICLONE }); chmodSync(join(STAGE, to), statSync(from).mode | 0o200); /* the frozen models are write-protected, and signing needs its copy */ };
 const files = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(d, e.name)) : [join(d, e.name)]));
 
@@ -23,9 +24,9 @@ if (!test) for (const f of ["main.mjs", "app/chat/backend.mjs"]) for (const w of
 put(join(HERE, "build/icon.png"), "icon.png"); for (const f of ["index.html", "app.js", "style.css", "theme.css", "look.js", "logo.svg", "inter-tight.woff2", "inter-tight-ext.woff2"]) put(join(ROOT, "app/chat/ui", f), `app/chat/ui/${f}`); for (const f of ["connections.html", "connections.js", "connections.css"]) put(join(HERE, "ui", f), `ui/${f}`); for (const f of ["functions.json", "functions-v2.json", "functions-v3.json"]) put(join(ROOT, "model", f), `model/${f}`);
 if (!test && /use-mock-keychain/.test(readFileSync(join(STAGE, "main.mjs"), "utf8"))) throw new Error("the stand-in for the Keychain is in the real app");
 // ---- the models the user can choose from, and the runner
-const models = JSON.parse(readFileSync(join(ROOT, "app/chat/models.json"), "utf8")), runner = join(ROOT, "runs/deploy/runner", `${process.platform}-${process.arch}`), exe = process.platform === "win32" ? "llama-server.exe" : "llama-server", inside: Record<string, object> = {};
+const models = JSON.parse(readFileSync(join(ROOT, "app/chat/models.json"), "utf8")), runner = join(ROOT, "runs/deploy/runner", windows ? "win32-x64" : `${process.platform}-${process.arch}`), exe = windows ? "llama-server.exe" : "llama-server", inside: Record<string, object> = {};
 await Promise.all((models.offered as string[]).map(async (id) => { const m = models.models[id], from = need(join(ROOT, m.file), "The model file is not in Git."), hash = createHash("sha256"), file = `models/${m.file.split("/").at(-1)}`; for await (const x of createReadStream(from)) hash.update(x); if (hash.digest("hex") !== m.sha256) throw new Error(`The model file of ${id} is not the tested one.`); put(from, file); inside[id] = { ...m, file }; }));
-put(need(join(runner, exe), "Run desktop/build-runner.sh first."), `runner/${exe}`); writeFileSync(join(STAGE, "app/chat/models.json"), JSON.stringify({ active: models.active, offered: models.offered, fallback: models.active, server: `runner/${exe}`, models: Object.fromEntries((models.offered as string[]).map((id) => [id, inside[id]])) }, null, 1));
+put(need(join(runner, exe), `Run desktop/build-runner.${windows ? "ps1" : "sh"} first.`), `runner/${exe}`); writeFileSync(join(STAGE, "app/chat/models.json"), JSON.stringify({ active: models.active, offered: models.offered, fallback: models.active, server: `runner/${exe}`, models: Object.fromEntries((models.offered as string[]).map((id) => [id, inside[id]])) }, null, 1));
 // ---- licences of everything that is inside
 put(join(ROOT, "LICENSE"), "licenses/SFMC-Local-AI.txt"); put(join(runner, "LICENSE"), "licenses/llama.cpp.txt"); put(join(ROOT, "app/chat/ui/inter-tight-LICENSE.txt"), "licenses/Inter-Tight-font.txt");
 const packages = new Set([main, backend].flatMap((r) => Object.keys(r.metafile!.inputs)).flatMap((p) => { const m = /^(.*node_modules\/((?:@[^/]+\/)?[^/]+))\//.exec(p); return m ? [m[1]] : []; })); for (const p of packages) { const d = join(process.cwd(), p), l = readdirSync(d).find((f) => /^licen[cs]e/i.test(f)); if (l) put(join(d, l), `licenses/${p.split("node_modules/").at(-1)!.replace("/", "-")}.txt`); }
@@ -41,11 +42,11 @@ console.log(`${all.length} files, ${Math.round(all.reduce((n, f) => n + statSync
 
 // ---- the app and the installer. With a certificate in the environment it is signed and notarized, without one it is only sealed for this computer.
 const signed = !test && !!(process.env.CSC_LINK || process.env.CSC_NAME), notarize = signed && !!((process.env.APPLE_API_KEY && process.env.APPLE_API_ISSUER) || (process.env.APPLE_ID && process.env.APPLE_APP_SPECIFIC_PASSWORD && process.env.APPLE_TEAM_ID));
-const out = await pack({ projectDir: HERE, publish: "never", ...(process.argv.includes("--dir") ? { dir: true } : {}), config: {
+const out = await pack({ projectDir: HERE, publish: "never", ...(windows ? { win: ["nsis"], x64: true } : {}), ...(process.argv.includes("--dir") ? { dir: true } : {}), config: {
   appId: test ? "local.sfmc-ai.dev" : "local.sfmc-ai.app", productName: own.productName + (test ? " Dev" : ""), electronVersion: own.devDependencies.electron, npmRebuild: false, asar: false, publish: null, directories: { app: STAGE, output: join(HERE, test ? "out-dev" : "out"), buildResources: join(HERE, "build") }, files: ["**/*"], electronLanguages: ["en"],
   electronFuses: { runAsNode: false, /* there are no cookies, and it would ask for the Keychain at every start */ enableCookieEncryption: false, enableNodeOptionsEnvironmentVariable: false, enableNodeCliInspectArguments: false, onlyLoadAppFromAsar: false, grantFileProtocolExtraPrivileges: false },
   mac: { target: process.argv.includes("--dir") ? "dir" : "dmg", category: "public.app-category.business", minimumSystemVersion: "13.3", icon: "icon.icns", identity: signed ? undefined : "-", hardenedRuntime: signed, gatekeeperAssess: false, entitlements: join(HERE, "build/entitlements.plist"), entitlementsInherit: join(HERE, "build/entitlements.plist"), notarize, extendInfo: { NSAllowsLocalNetworking: true } },
   dmg: { title: `${own.productName} ${own.version}`, contents: [{ x: 150, y: 190 }, { x: 390, y: 190, type: "link", path: "/Applications" }], window: { width: 540, height: 400 }, sign: signed },
-  win: { target: "nsis", icon: "icon.png" }, nsis: { oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true, deleteAppDataOnUninstall: false }, // for the Windows version later
+  win: { target: "nsis", icon: "icon.png" }, nsis: { oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true, deleteAppDataOnUninstall: false },
   artifactName: `SFMC-Local-AI-\${version}-\${arch}.\${ext}` } });
 console.log(`${signed ? (notarize ? "Signed and notarized" : "Signed, not notarized") : "Not signed with a certificate"}. ${out.map((x) => relative(ROOT, x)).join(", ") || relative(ROOT, join(HERE, test ? "out-dev" : "out"))}`);
