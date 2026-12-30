@@ -12,14 +12,17 @@
   <h2>Conversations</h2>
   <input id="find" type="search" placeholder="Search conversations" aria-label="Search conversations" autocomplete="off" maxlength="200">
   <nav id="conversations" aria-label="Conversations"></nav>
-  <button id="to-dashboard" class="nav">Feedback</button>
-  <button id="to-compare" class="nav">Compare models</button>
-  <button id="to-settings" class="nav">Settings</button>
-  <button id="to-about" class="nav">About</button>
   <section id="status" aria-live="polite"></section>
+  <button id="to-settings" class="nav">Settings</button>
 </aside>
 <div id="main">
   <header><section id="account" aria-label="Open account"></section><span id="theme"></span></header>
+  <nav id="tabs" aria-label="Settings" hidden>
+    <button id="to-general">General</button>
+    <button id="to-compare">Compare models</button>
+    <button id="to-dashboard">Feedback</button>
+    <button id="to-about">About</button>
+  </nav>
   <main id="chat">
     <div id="turns" aria-live="polite"></div>
     <form id="ask"><textarea id="text" rows="1" maxlength="30000" placeholder="Ask about your Marketing Cloud account" aria-label="Your question"></textarea><button class="primary" id="send" aria-label="Ask" title="Ask"></button></form>
