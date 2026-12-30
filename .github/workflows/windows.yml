@@ -1,0 +1,48 @@
+# Builds the Windows installer, drives the real app against the made-up account, and installs and removes the finished .exe.
+# With a release name the checked file is added to that release.
+name: Windows
+on:
+  workflow_dispatch:
+    inputs:
+      release: { description: "Add it to this release, for example v0.4.0 (empty: only build and check)", required: false, default: "" }
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    permissions: { contents: write }
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: runner
+        with: { path: runs/deploy/runner, key: "runner-win-${{ hashFiles('desktop/build-runner.ps1') }}" }
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: { path: runs/deploy/gguf, key: "models-${{ hashFiles('app/chat/models.json') }}" }
+      - run: |
+          npm ci; if ($LASTEXITCODE) { exit 1 }
+          npm ci --prefix live; if ($LASTEXITCODE) { exit 1 }
+          npm ci --prefix desktop; if ($LASTEXITCODE) { exit 1 }
+      - run: npm run models
+      - if: steps.runner.outputs.cache-hit != 'true'
+        run: ./desktop/build-runner.ps1
+      - name: Build for the window check
+        run: node desktop/build.ts --test --dir
+      - name: Window check, with the real models
+        run: node desktop/app-check.ts shots
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: shots, path: shots, if-no-files-found: ignore, retention-days: 7 }
+      - name: Build the installer
+        run: |
+          Remove-Item -Recurse -Force desktop/out-dev, desktop/stage-dev
+          node desktop/build.ts
+      - name: Installer check
+        run: node desktop/installer-check-windows.ts
+      - run: Get-FileHash desktop/out/*.exe -Algorithm SHA256 | Format-List
+      - if: inputs.release != ''
+        env: { GH_TOKEN: "${{ github.token }}", RELEASE: "${{ inputs.release }}" }
+        run: gh release upload $env:RELEASE (Get-Item desktop/out/*.exe).FullName -R $env:GITHUB_REPOSITORY

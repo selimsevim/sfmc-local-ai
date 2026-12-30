@@ -29,7 +29,7 @@ const flip = (d: Buffer) => Buffer.from(d.map((x) => x ^ 90)), crypt = !__RELEAS
 // ---- the engine: one process for the open connection, and the model runner that belongs to it
 const note = () => join(app.getPath("userData"), "runner.json");
 /** Only a process that really is our own runner is stopped. */
-function stopRunner(pid?: number) { if (!pid || process.platform === "win32") { if (pid) try { process.kill(pid); } catch { /* gone */ } return; } try { if (execFileSync("/bin/ps", ["-o", "command=", "-p", String(pid)], { encoding: "utf8" }).startsWith(at("runner/"))) process.kill(pid); } catch { /* gone */ } }
+function stopRunner(pid?: number) { if (!pid || process.platform === "win32") { if (pid) try { if (execFileSync(join(process.env.SystemRoot ?? "C:\\Windows", "System32/tasklist.exe"), ["/FI", `PID eq ${pid}`, "/FO", "CSV", "/NH"], { encoding: "utf8", windowsHide: true }).includes("llama-server.exe")) process.kill(pid); } catch { /* gone */ } return; } try { if (execFileSync("/bin/ps", ["-o", "command=", "-p", String(pid)], { encoding: "utf8" }).startsWith(at("runner/"))) process.kill(pid); } catch { /* gone */ } }
 /** After a crash the runner can still be there. */
 function cleanUp() { try { const { pid, pids = [pid] } = JSON.parse(readFileSync(note(), "utf8")); for (const x of pids) stopRunner(Number(x)); } catch { /* nothing left over */ } rmSync(note(), { force: true }); }
 async function stopEngine() { const r = running; running = undefined; if (!r) return; try { r.process.postMessage({ close: true }); } catch { /* already gone */ } const late = setTimeout(() => r.process.kill(), 3500); await r.gone; clearTimeout(late); for (const x of r.runners) stopRunner(x); rmSync(note(), { force: true }); }
@@ -47,7 +47,7 @@ function open(id: string): Promise<void> {
       const slow = setTimeout(() => { if (running === r) void show("connections.html?problem=start"); done(); }, 30_000), finish = () => { clearTimeout(slow); done(); };
       p.once("exit", () => { ended(); for (const x of r.runners) stopRunner(x); finish(); if (running === r) { running = undefined; if (!quitting) void show("connections.html?problem=stopped"); title(); } });
       p.on("message", (m: any) => {
-        if (m.signin) return void connections.saveSignIn(id, m.signin).catch(() => { if (running === r) dialog.showErrorBox("The sign-in was not saved", "The secure storage of this computer (Keychain) refused it. You have to sign in again next time."); });
+        if (m.signin) return void connections.saveSignIn(id, m.signin).catch(() => { if (running === r) dialog.showErrorBox("The sign-in was not saved", "The secure storage of this computer refused it. You have to sign in again next time."); });
         if (running !== r) return; // a late message of the connection before
         if (m.up) p.postMessage({ start: { signin, secure, key, mode: c.mode, name: c.name, model: lastModel() } });
         if (m.runner || m.stopped) { if (m.runner) r.runners.add(m.runner); else r.runners.delete(m.stopped); writeFileSync(note(), JSON.stringify({ pids: [...r.runners] }), { mode: 0o600 }); }
@@ -76,7 +76,7 @@ const actions: Record<string, (x: any) => unknown> = {
 const manager: Record<string, (x: any) => unknown> = {
   add: (x) => { const c = connections.add(x ?? {}); return connections.shown().find((s) => s.id === c.id); }, rename: (x) => connections.rename(connections.get(x?.id).id, x?.name), copy: (x) => { const c = connections.shown().find((s) => s.id === x); if (c) clipboard.writeText(c.redirect); },
   mode: async (x) => { const c = connections.get(x?.id), m = asMode(x?.mode); if (RANK[m] > RANK[c.mode] && !(await sure(`Change “${c.name}” to ${MODE_NAME[m]}?`, MORE[m], `Change to ${MODE_NAME[m]}`))) return false; connections.setMode(c.id, m); return true; },
-  remove: async (x) => { const c = connections.get(x); if (!(await sure(`Remove “${c.name}”?`, "Its sign-in is deleted. Its account list, conversations and feedback go to the Trash. Nothing changes in Salesforce.", "Remove"))) return false; await shell.trashItem(connections.remove(c.id)); return true; },
+  remove: async (x) => { const c = connections.get(x); if (!(await sure(`Remove “${c.name}”?`, `Its sign-in is deleted. Its account list, conversations and feedback go to the ${process.platform === "win32" ? "Recycle Bin" : "Trash"}. Nothing changes in Salesforce.`, "Remove"))) return false; await shell.trashItem(connections.remove(c.id)); return true; },
 };
 ipcMain.handle("app", async (e, what: unknown, x: unknown) => {
   const from = e.senderFrame?.url ?? "", own = from.startsWith(PAGE), chat = !!running?.url && from.startsWith(`${running.url}/`); if (e.sender !== win?.webContents || e.senderFrame !== win.webContents.mainFrame || !(own || chat)) return { error: "refused" };

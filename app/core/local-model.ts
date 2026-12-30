@@ -12,7 +12,7 @@ const freePort = () => new Promise<number>((done) => { const s = createServer().
 
 export async function startLocalModel(server: string, model: string, { gpu = false, threads = 4 } = {}): Promise<LocalModel> {
   const key = randomBytes(24).toString("hex"), /* other programs on this computer cannot use the model */ port = await freePort(), url = `http://127.0.0.1:${port}`;
-  const child = spawn(server, ["-m", model, "--host", "127.0.0.1", "--port", String(port), "-c", "16384", "-np", "1", "-t", String(threads), "--jinja", "--no-webui", "--cache-ram", "0", ...(gpu ? ["-ngl", "99"] : ["-ngl", "0", "--device", "none"])], { stdio: "ignore", env: { PATH: process.env.PATH ?? "", HOME: process.env.HOME ?? "", TMPDIR: process.env.TMPDIR ?? "", ...(process.env.SystemRoot && { SystemRoot: process.env.SystemRoot, TEMP: process.env.TEMP ?? "" }), LLAMA_API_KEY: key } });
+  const child = spawn(server, ["-m", model, "--host", "127.0.0.1", "--port", String(port), "-c", "16384", "-np", "1", "-t", String(threads), "--jinja", "--no-webui", "--cache-ram", "0", ...(gpu ? ["-ngl", "99"] : ["-ngl", "0", "--device", "none"])], { stdio: "ignore", windowsHide: true, env: { PATH: process.env.PATH ?? "", HOME: process.env.HOME ?? "", TMPDIR: process.env.TMPDIR ?? "", ...(process.env.SystemRoot && { SystemRoot: process.env.SystemRoot, TEMP: process.env.TEMP ?? "" }), LLAMA_API_KEY: key } });
   let gone = false; const ended = new Promise<void>((done) => { child.once("exit", () => { gone = true; done(); }); child.once("error", () => { gone = true; done(); }); });
   const kill = () => void child.kill(); process.once("exit", kill);
   for (const end = Date.now() + 120_000; ; ) {

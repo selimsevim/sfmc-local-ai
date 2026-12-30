@@ -18,7 +18,7 @@ let app: Awaited<ReturnType<typeof start>> | undefined;
 port.on("message", async ({ data: m }: any) => {
   if (m.close) { const end = setTimeout(() => process.exit(0), 2500); await app?.close().catch(() => {}); clearTimeout(end); process.exit(0); }
   if (!m.start || app) return; const { signin, secure, key, mode, name, model } = m.start; let now = signin ?? {};
-  useVault({ get: () => now, put: (x) => { if (!secure && Object.keys(x).length) throw new Problem("The secure storage of this computer (Keychain) is not available, so the sign-in cannot be saved safely"); now = x; tell({ signin: x }); } });
+  useVault({ get: () => now, put: (x) => { if (!secure && Object.keys(x).length) throw new Problem("The secure storage of this computer is not available, so the sign-in cannot be saved safely"); now = x; tell({ signin: x }); } });
   try {
     const root = fileURLToPath(new URL("../../", import.meta.url)), models = JSON.parse(readFileSync(join(root, "app/chat/models.json"), "utf8")), test = __RELEASE__ ? "" : process.env.SFMC_LOCAL_AI_TEST_SERVER;
     app = await start({ port: 0, mode: asMode(mode), name, key, unit: true, version: __VERSION__, exportDir: join(HOME, "feedback"), open: (url) => (test && url.startsWith(test) ? void real(url) : tell({ open: url })),

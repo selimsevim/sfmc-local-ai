@@ -28,6 +28,14 @@ Without a certificate the app is not signed. macOS then blocks the first start: 
 
 This path has not been run yet, because there is no certificate.
 
-## Windows, later
+## Windows
 
-Paths, the secure storage and the build settings are ready for it. Missing: a runner built for Windows, and tests there.
+Built and checked on a Windows computer of GitHub, by `.github/workflows/windows.yml` (Actions, Windows, Run workflow). The steps, for a Windows computer of your own with Node, Visual Studio with C++, and cmake:
+
+    npm ci; cd live; npm ci; cd ../desktop; npm ci; cd ..
+    npm run models
+    powershell desktop/build-runner.ps1
+    node desktop/build.ts --test --dir; node desktop/app-check.ts
+    node desktop/build.ts; node desktop/installer-check-windows.ts
+
+The runner uses the processor only, one from 2013 or later (AVX2). The sign-in is encrypted by Windows itself (DPAPI).
