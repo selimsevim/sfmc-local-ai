@@ -2,11 +2,11 @@
 // It is installed into an empty folder, started, closed and removed again. Only for a computer where the app is not installed yet.
 import assert from "node:assert/strict";
 import { execFileSync, spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-const OUT = fileURLToPath(new URL("./out/", import.meta.url)), setup = join(OUT, readdirSync(OUT).filter((f) => f.endsWith(".exe")).sort().at(-1)!), base = mkdtempSync(join(tmpdir(), "sfmc-install-")), APP = join(base, "app"), EXE = join(APP, "SFMC Local AI.exe");
+const OUT = fileURLToPath(new URL("./out/", import.meta.url)), setup = join(OUT, readdirSync(OUT).filter((f) => f.endsWith(".exe")).sort().at(-1)!), base = realpathSync.native(mkdtempSync(join(tmpdir(), "sfmc-install-"))), APP = join(base, "app"), EXE = join(APP, "SFMC Local AI.exe");
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms)), step = (s: string) => console.log(`ok  ${s}`), files = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(d, e.name)) : [join(d, e.name)]));
 const mine = () => Number(execFileSync("powershell.exe", ["-NoProfile", "-Command", `@(Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -and $_.ExecutablePath.StartsWith("${APP}") }).Count`], { encoding: "utf8" }).trim());
 assert.equal(spawnSync(setup, ["/S", `/D=${APP}`], { timeout: 300_000, windowsVerbatimArguments: true }).status, 0); assert.ok(existsSync(EXE)); step("the installer puts the app in place");

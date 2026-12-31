@@ -17,10 +17,11 @@ jobs:
         with: { persist-credentials: false }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 24 }
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: runner
         with: { path: runs/deploy/runner, key: "runner-win-${{ hashFiles('desktop/build-runner.ps1') }}" }
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: models
         with: { path: runs/deploy/gguf, key: "models-${{ hashFiles('app/chat/models.json') }}" }
       - run: |
           npm ci; if ($LASTEXITCODE) { exit 1 }
@@ -29,9 +30,17 @@ jobs:
       - run: npm run models
       - if: steps.runner.outputs.cache-hit != 'true'
         run: ./desktop/build-runner.ps1
+      # Saved here and not at the end, so that they are kept when a later check fails.
+      - if: steps.runner.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: { path: runs/deploy/runner, key: "${{ steps.runner.outputs.cache-primary-key }}" }
+      - if: steps.models.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: { path: runs/deploy/gguf, key: "${{ steps.models.outputs.cache-primary-key }}" }
       - name: Build for the window check
         run: node desktop/build.ts --test --dir
       - name: Window check, with the real models
+        timeout-minutes: 30
         run: node desktop/app-check.ts shots
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -41,6 +50,7 @@ jobs:
           Remove-Item -Recurse -Force desktop/out-dev, desktop/stage-dev
           node desktop/build.ts
       - name: Installer check
+        timeout-minutes: 20
         run: node desktop/installer-check-windows.ts
       - run: Get-FileHash desktop/out/*.exe -Algorithm SHA256 | Format-List
       - if: inputs.release != ''
