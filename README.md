@@ -1,7 +1,7 @@
 <p align="center"><img src="app/chat/ui/logo.svg" width="84" alt=""></p>
 <h1 align="center">SFMC Local AI</h1>
 <p align="center">An open-source desktop assistant for Salesforce Marketing Cloud Engagement.<br>The AI model runs entirely on your own computer.</p>
-<p align="center"><a href="https://github.com/selimsevim/sfmc-local-ai/releases">Download for macOS</a> · <a href="https://huggingface.co/SelimSevim/sfmc-local-ai">Models</a> · <a href="docs/SETUP.md">Setup guide</a> · <a href="docs/RESULTS.md">Results</a></p>
+<p align="center"><a href="https://github.com/selimsevim/sfmc-local-ai/releases">Download for Mac and Windows</a> · <a href="https://huggingface.co/SelimSevim/sfmc-local-ai">Models</a> · <a href="docs/SETUP.md">Setup guide</a> · <a href="docs/RESULTS.md">Results</a></p>
 
 ![The app answering a question about a data extension, with a made-up account](docs/images/answer.png)
 
@@ -31,16 +31,18 @@ It cannot send, publish, run or schedule anything, and it cannot change rows or 
 ## Privacy
 
 - The model, the app and your history are on your computer. The app connects only to this computer and to Salesforce's official MCP servers. There is no telemetry.
-- The desktop app saves the sign-in encrypted, with a key from the macOS Keychain. Run from source, it is kept in a file in your home folder that only you can read.
+- The desktop app saves the sign-in encrypted, with a key from the macOS Keychain or by Windows itself. Run from source, it is kept in a file in your home folder that only you can read.
 - Rows and single records are shown but never saved.
 - Feedback stays on your computer until you send it yourself. The feedback file leaves out answers and values, and replaces the names in your account.
 
 The AI does not decide what is allowed. Modes, supported operations and approvals are enforced by ordinary code around the model (`live/mode.ts`, `app/core/safety.ts`, `app/core/approvals.ts`).
 
-## Install (Mac with Apple silicon, macOS 13.3 or later)
+## Install
 
-1. Download the `.dmg` from [Releases](https://github.com/selimsevim/sfmc-local-ai/releases) and drag the app to Applications. Both models are inside.
-2. The app is not signed with an Apple certificate yet, so macOS blocks the first start. Open **System Settings → Privacy & Security** and choose **Open Anyway**.
+Both models are inside, nothing else has to be installed. Get the file for your computer from [Releases](https://github.com/selimsevim/sfmc-local-ai/releases).
+
+1. **Mac** (Apple silicon, macOS 13.3 or later): open the `.dmg` and drag the app to Applications. The app is not signed with an Apple certificate yet, so macOS blocks the first start. Open **System Settings → Privacy & Security** and choose **Open Anyway**.
+2. **Windows** (10 or 11, 64-bit Intel or AMD): open the `.exe`. It is not signed yet either, so Windows may warn you. Choose **More info**, then **Run anyway**. The Windows version is new: it passed its automatic checks with a made-up account, but has not been used with a real Salesforce sign-in yet.
 3. Connect your account: [docs/SETUP.md](docs/SETUP.md). You need an installed package in Marketing Cloud.
 
 ## Run from source
@@ -65,7 +67,7 @@ The build of the desktop app is described in [desktop/README.md](desktop/README.
 |---|---|
 | `app/core/` | Name resolution, checks, translation to MCP calls, approvals |
 | `app/chat/` | The app's server and page |
-| `desktop/` | The macOS app |
+| `desktop/` | The desktop app for Mac and Windows |
 | `live/` | Connection to Salesforce's MCP server, and a stand-in server for the automatic tests |
 | `model/` | The functions the model can choose from |
 | `evaluation/`, `benchmarks/`, `fixtures/` | The benchmark: 309 requests about a made-up company |
